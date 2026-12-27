@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코디니 센서 미션</title>
+<meta name="description" content="KT AI 코디니 키트의 LED, 모터, 센서로 푸는 초등학생용 이야기 코딩 미션 30개">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffdf6;--ink:#26324a;--mut:#555d6b;--soft:#e6f4ff;--line:#c5dcee;--in:#1c5fbd;--out:#bd2f1c;--ok:#17713a;--y:#ffc21a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,button,.btn,select,.jua,.logo,nav a{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(30px,4.6vw,50px);margin:0;text-wrap:balance}h2{font-size:clamp(24px,3vw,32px);margin:0 0 12px}h3{font-size:21px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:64ch}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}[hidden]{display:none!important}
+.w{max-width:1180px;margin:0 auto;padding-inline:max(16px,3vw)}
+main{padding-block:28px 72px;outline:none}
+:focus-visible{outline:3px solid var(--in);outline-offset:3px}
+button,.btn{font-size:18px;min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.go{background:var(--y);border-color:var(--y);color:#16181c}
+button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar{background:#bfe6ff;color:var(--ink)}.bar .w{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:10px}
+.logo{font-size:25px;text-decoration:none;color:#d6336c;margin-right:auto}.bar nav{display:flex;gap:18px}.bar nav a{text-decoration:none;font-size:18px;padding:10px 0}.bar nav a:hover{text-decoration:underline}
+.bar .pick{flex-basis:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.bar .pick a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 6px;border:2px solid #8fcdf2;background:#fff;border-radius:10px;font-size:17px;white-space:nowrap}.bar .pick a:hover{text-decoration:none;border-color:var(--y)}.pick img{width:34px;height:38px;object-fit:contain;background:#fff;border-radius:6px}.bar nav [aria-current]{color:#d6336c}.bar .pick [aria-current]{background:var(--y);border-color:var(--y);color:#16181c}
+.bar button{color:var(--ink);background:#fff;border-color:#8fcdf2;font-size:16px}.bar button[aria-pressed=true]{background:var(--y);color:#16181c;border-color:var(--y)}
+.mut{color:var(--mut);font-size:16px}
+.val{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:19px}
+.goals li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:7px 0;align-items:start}.goals li::before{content:"";width:24px;height:24px;border:2px solid var(--mut);border-radius:7px;margin-top:3px}
+.goals li.y{color:var(--ok)}.goals li.y::before{content:"✓";background:var(--ok);border-color:var(--ok);color:var(--bg);text-align:center;font:700 17px/21px sans-serif}
+.stage{background:var(--soft);border-radius:18px;padding:16px;position:relative}
+.cells{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px}
+.cell{flex:1 1 150px;max-width:230px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cell svg{width:100%;max-width:200px;height:auto;overflow:visible}.cell b{font:400 19px/1.3 Jua,"Malgun Gothic",sans-serif}.cell small{color:var(--mut);font-size:15px}
+.cell output{font:22px/1.3 Jua,"Malgun Gothic",sans-serif;margin:4px 0;font-variant-numeric:tabular-nums}.cell label{width:100%;font-size:16px}.cell .row{justify-content:center}
+.lbl{fill:var(--mut)}input[type=range]{width:100%;height:34px;accent-color:var(--in);display:block;margin:0;touch-action:pan-y}.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}.ends i{font-style:normal}
+.hold{user-select:none;touch-action:none}.hold.on{background:#d5242c;color:#fff;border-color:#d5242c}
+.done{background:#e2f5e8;color:var(--ok);border-radius:14px;padding:12px 16px;font:20px/1.4 Jua,"Malgun Gothic",sans-serif;margin-top:14px}
+.msg{min-height:58px;margin-top:12px}
+/* 블록 */
+.code{font:16px/1.4 Jua,"Malgun Gothic",sans-serif;color:#fff;overflow-x:auto;padding:4px 4px 10px}
+.bk{width:max-content;max-width:none;border-radius:7px;margin-top:2px;background:var(--c)}.bk.on{box-shadow:0 0 0 3px var(--y)}
+.ln{padding:7px 12px;min-height:40px;display:flex;gap:7px;align-items:center;white-space:nowrap}
+.mouth{margin-left:18px;padding:2px 0 4px;background:var(--bg);border-radius:7px 0 0 7px;padding-left:3px;min-height:20px}.ft{height:11px}
+.bk.ev{--c:#5b6ee0}.bk.flow{--c:#1f7fc0}.bk.iot,.chip.iot{--c:#2b8a55}.bk.var,.chip.var{--c:#0b8a7a}.bk.ai{--c:#8a4fd0}
+.chip{background:var(--c);border-radius:14px;padding:3px 9px;display:inline-flex;gap:6px;align-items:center;border:1px solid #fff6}
+.v{font-weight:400;background:#fff3;border-radius:6px;padding:1px 8px}
+.code select,.code input{font:17px/1.2 Jua,"Malgun Gothic",sans-serif;color:#16181c;background:#fffbe6;border:2px solid var(--y);border-radius:8px;height:36px;padding:0 6px}.code input{width:76px}
+.code .bad{background:#ffd9d4;border-color:#ff5a45}.code .good{background:#d9f7e2;border-color:#2ea65a}
+details{border-top:2px solid var(--line);padding:12px 0}details:last-of-type{border-bottom:2px solid var(--line)}summary{cursor:pointer;font:19px/1.4 Jua,"Malgun Gothic",sans-serif;padding:4px 0}details ol{list-style:decimal;padding-left:26px}details[open] summary{margin-bottom:6px}
+.sec{margin-top:28px}
+.wires td,.wires th{padding:8px 20px 8px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}.wires{border-collapse:collapse}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:44px}
+@media(max-width:820px){.bar .pick{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
+@media(max-width:560px){.bar .pick a{font-size:15px;gap:5px;padding:3px}.pick img{width:24px;height:24px}.how,.chs{grid-template-columns:minmax(0,1fr)}.how div+div{border-left:0;border-top:2px solid var(--line)}.life button{font-size:18px}.build svg{height:240px}.pn .btn{font-size:16px;padding:8px 12px}}
+/* 센서별 미션 */
+.msb{margin-left:auto}.ic{font-size:54px;line-height:1.15}.msn{display:inline-block}.msn b{font:400 26px/1 Jua,"Malgun Gothic",sans-serif}
+.msr{margin-top:26px}.msr h2{display:flex;align-items:center;gap:10px;font-size:25px}.msr h2 img{width:64px;height:72px;object-fit:contain;background:#fff;border-radius:9px}
+.msg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.msg5 a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:var(--soft);border-radius:16px;padding:12px 8px;text-decoration:none}.msg5 a:hover{box-shadow:0 0 0 3px var(--y)}
+.msg5 b{font:400 18px/1.3 Jua,"Malgun Gothic",sans-serif}.msg5 .st{margin-top:auto}.msg5 .y{background:#fff3c9}
+.st{color:#c98a00;letter-spacing:2px;font-size:20px;white-space:nowrap}.st i{font-style:normal;color:#c3cad6}
+.mst .ic{font-size:44px}.mst{display:flex;gap:14px;align-items:center;margin-bottom:8px}.mst h1{font-size:clamp(28px,4vw,42px)}
+.msl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cd sc" "cd kt";grid-template-rows:auto 1fr;gap:12px clamp(20px,3vw,40px);align-items:start}.sc{grid-area:sc}.cd{grid-area:cd}.kt{grid-area:kt}
+.sc .row{margin-top:10px}.sc .run{flex:1}.msl .msg{min-height:0}.sc svg{width:100%;height:auto;display:block;border-radius:18px}.cd .goals{margin-bottom:10px}.cd .goals li{padding:3px 0;font-size:19px}
+.msl .stage{padding:10px 14px}.msl .cells{gap:10px 18px}.msl .cell{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:10px;text-align:left;max-width:none;align-items:center;align-content:start;flex:1 1 170px}.msl .cell svg{grid-row:1/4;width:64px}.msl .cell b,.msl .cell small,.msl .cell output{line-height:1.2;margin:0}.msl .cell output{font-size:18px}.msl .cell label,.msl .cell button{grid-column:1/-1;margin-top:6px}.msl .cell label{text-align:left}.msl .stage .say{display:none}
+.pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}.pcs button{justify-content:flex-start;text-align:left}.pcs i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;border:2px dashed var(--mut);display:grid;place-items:center}.pcs .on{background:#fff3c9;border-color:var(--y)}.pcs .on i{background:var(--y);border:0;color:#16181c}
+.oops{background:#ffe9e2;border-radius:14px;padding:12px 16px;font-size:19px}.win{display:flex;gap:14px;align-items:center;margin:0}.win p{margin:4px 0 10px;font:17px/1.5 "Gowun Dodum","Malgun Gothic",sans-serif;color:var(--ink)}
+.conf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}.conf i{position:absolute;top:-50px;font-style:normal;font-size:32px;animation:fall 1.9s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+@media(max-width:820px){.msl{grid-template-columns:minmax(0,1fr);grid-template-areas:"sc" "cd" "kt"}.sc{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:8px}.msg5{grid-template-columns:repeat(2,minmax(0,1fr))}.ph{flex-wrap:wrap}.msb{margin-left:0}.bar nav{gap:14px}}
+.msr{scroll-margin-top:12px}
+
+</style>
+</head>
+<body>
+<header class="bar"><div class="w">
+ <a class="logo" href="#home">코디니 센서 미션</a>
+ <button type="button" id="snd" aria-pressed="false">말소리 켜기</button>
+ <nav class="pick" id="pick" aria-label="부품 고르기"></nav>
+</div></header>
+<main id="app" class="w" tabindex="-1"></main>
+<script>
+/* 코디니 센서와 LED·모터 그림(벡터라 크게 봐도 선명함). 조립도 PDF·교재 24차시 화면의 실물 사진을 보고 그렸다 */
+const SENSOR_ART=(()=>{
+ const defs=`<defs><linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#3c4048"/><stop offset=".09" stop-color="#15171b"/><stop offset=".9" stop-color="#0e0f12"/><stop offset="1" stop-color="#2d3037"/></linearGradient>
+ <linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3e46"/><stop offset=".35" stop-color="#23262b"/><stop offset="1" stop-color="#191b1f"/></linearGradient>
+ <linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d9099"/><stop offset="1" stop-color="#6b6e77"/></linearGradient>
+ <linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6e79"/><stop offset="1" stop-color="#555964"/></linearGradient>
+ <linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0312f"/><stop offset="1" stop-color="#d01a1e"/></linearGradient>
+ <radialGradient id="c" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#f0b9b4"/><stop offset="1" stop-color="#8e3a3c"/></radialGradient>
+ <radialGradient id="k" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#8b90a0"/><stop offset=".3" stop-color="#33363f"/><stop offset="1" stop-color="#050506"/></radialGradient>
+ <radialGradient id="p" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f7d9cf"/><stop offset="1" stop-color="#d99c8c"/></radialGradient>
+ <linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f59"/><stop offset="1" stop-color="#1c1e23"/></linearGradient>
+ <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a37a26"/><stop offset=".4" stop-color="#f0cf78"/><stop offset="1" stop-color="#94691b"/></linearGradient></defs>`;
+ // 몸통(w×500), 회색 이름표, 빨간 이름 칸, 아래 점 세 개
+ const T=(x,y,s,t)=>`<text x="${x}" y="${y}" font-size="${s}" font-family="Arial,sans-serif" font-weight="900" fill="#fff" text-anchor="middle">${t}</text>`;
+ const make=(w,name,lx,top,pic,fs)=>{const c=w/2,x=lx,W=w-2*lx;return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w*2}" height="1000" viewBox="0 0 ${w} 500">${defs}
+ <rect x="3" y="3" width="${w-6}" height="494" rx="20" fill="url(#b)"/><rect x="16" y="14" width="${w-32}" height="472" rx="12" fill="url(#f)"/><path d="M22 24V470" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+ ${top}<rect x="${x}" y="196" width="${W}" height="276" rx="9" fill="url(#n)" stroke="#e3e5ea" stroke-width="3"/>${pic}
+ <path d="M${x+W*.14} 347H${x+W*.86}Q${x+W-3} 350 ${x+W-3} 376V440H${x+3}V376Q${x+3} 350 ${x+W*.14} 347Z" fill="url(#r)"/>${T(c,391,fs,name)}${T(c,427,w>300?38:28,'SENSOR')}
+ ${[-22,0,22].map((d,i)=>`<circle cx="${c+d}" cy="456" r="6.500" fill="${i<2?'#fff':'#17181b'}"/>`).join('')}</svg>`)};
+ // 적외선: 투명한 눈(빛을 내보냄)과 까만 눈(빛을 받음)
+ const eye=(y,g)=>`<circle cx="100" cy="${y}" r="27" fill="#08090a"/><circle cx="100" cy="${y}" r="23" fill="url(#${g})"/><ellipse cx="92" cy="${y-9}" rx="7" ry="5" fill="#fff" opacity=".85"/>`;
+ const zig=(x,up)=>`<g transform="translate(${x} 233)${up?'':' scale(1 -1)'}" stroke="#ff5a52" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M-7 21L7 9L-7 -1L5 -11"/><path d="M-6 -15L8 -21L9 -5" fill="#ff5a52"/></g>`;
+ const bulb=(x,f)=>`<path d="M${x-9} 322V339M${x} 322V343M${x+9} 322V339" stroke="#fff" stroke-width="4"/><path d="M${x-16} 318V284a16 16 0 0 1 32 0V318Z" fill="${f}" stroke="#fff" stroke-width="3"/><rect x="${x-20}" y="312" width="40" height="10" rx="3" fill="${f}" stroke="#fff" stroke-width="3"/>`;
+ const ir=make(200,'IR',26,`<rect x="62" y="30" width="76" height="148" rx="38" fill="#050506" stroke="#454a54" stroke-width="3"/>${eye(72,'c')}${eye(134,'k')}`,zig(76,1)+zig(124,0)+bulb(76,'#1b1d21')+bulb(124,'#e6e8ee'),48);
+ // 조도: 둥근 CdS에 구불구불한 선
+ const cell=(cy,r)=>{const n=5,s=r*1.18/n;let d='';for(let i=0;i<=n;i++){const y=cy-r*.59+i*s,h=Math.sqrt(Math.max(0,r*r*.6-(y-cy)**2));d+=`${i?'':`M${100-h} ${y}`}${i%2?`H${100-h}`:`H${100+h}`}${i<n?`v${s}`:''}`}return `<circle cx="100" cy="${cy}" r="${r}" fill="url(#p)" stroke="#fff" stroke-width="3"/><path d="${d}" fill="none" stroke="#c0221f" stroke-width="${r*.14}" stroke-linejoin="round"/>`};
+ const cds=make(200,'CdS',26,`<circle cx="100" cy="102" r="56" fill="#050506" stroke="#454a54" stroke-width="3"/>${cell(102,45)}`,cell(271,56),46);
+ // 터치: 둥근 버튼과 누르는 손가락
+ const hand=`<circle cx="180" cy="232" r="21" fill="none" stroke="#fff" stroke-width="5" opacity=".75"/><path d="M168 236a12 12 0 0 1 24 0V276l28 7q15 4 13 20l-5 38H172L148 306q-7-11 4-16 8-3 16 6Z" fill="#fff"/>`;
+ const touch=make(360,'TOUCH',44,`<circle cx="180" cy="104" r="68" fill="#050506"/><circle cx="180" cy="102" r="61" fill="url(#t)" stroke="#5a606c" stroke-width="3"/><path d="M137 78a50 50 0 0 1 60 -22" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".45"/>`,hand,54);
+ // LED: 빨간 전구와 빛살
+ const rays=[-150,-120,-90,-60,-30].map(a=>{const q=a*Math.PI/180,c=Math.cos(q),s=Math.sin(q);return `M${100+c*30} ${262+s*30}L${100+c*45} ${262+s*45}`}).join('');
+ const led=(a,b,d,m)=>make(200,'LED',26,`<circle cx="100" cy="102" r="56" fill="#050506" stroke="#454a54" stroke-width="3"/><radialGradient id="q" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="${a}"/><stop offset=".35" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient><circle cx="100" cy="102" r="41" fill="url(#q)"/><circle cx="100" cy="102" r="27" fill="${a}" opacity=".25"/><ellipse cx="86" cy="86" rx="12" ry="8" fill="#fff" opacity=".85"/>`,`<path d="${rays}" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M90 312V338M110 312V344" stroke="#fff" stroke-width="5"/><path d="M80 304V262a20 20 0 0 1 40 0V304Z" fill="${m}" stroke="#fff" stroke-width="4"/><rect x="74" y="300" width="52" height="12" rx="4" fill="${m}" stroke="#fff" stroke-width="4"/>`,46);
+ const ledR=led("#ffb3a8","#ff4336","#a01217","#ef3b32"),ledY=led("#fff3b0","#ffc21f","#b97a00","#ffb81a"),ledG=led("#c4ffd0","#2fd05a","#0b7a30","#22b04c");
+ const wide=x=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="800" viewBox="0 0 560 400">${defs}${x}</svg>`);
+ const hol=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#030304" stroke="#4d525d" stroke-width="2.500"/>`;
+ // 서보모터: 옆이 파인 몸통 두 칸, 비스듬한 윗면, 금색 축, 빨간 상표
+ const half=(y,h)=>`<path d="M84 ${y}H476Q484 ${y} 484 ${y+8}V${y+h-14}Q484 ${y+h} 470 ${y+h}H90Q76 ${y+h} 76 ${y+h-14}V${y+8}Q76 ${y} 84 ${y}Z" fill="url(#f)" stroke="#50555f" stroke-width="2.500"/>${[100,460].map(x=>hol(x,y+h/2)).join('')}`;
+ const servo=wide(`<path d="M80 300C34 304 22 330 40 356S120 388 178 380" fill="none" stroke="#2b2d32" stroke-width="9" stroke-linecap="round"/><rect x="174" y="364" width="50" height="28" rx="5" fill="#1b1d21" stroke="#50555f" stroke-width="2"/><path d="M224 371h16M224 378h16M224 385h16" stroke="#c9b27a" stroke-width="3"/>
+ <rect x="104" y="196" width="352" height="40" fill="#0b0c0e"/>${half(150,66)}${half(224,102)}
+ <path d="M118 92H442L476 150H84Z" fill="url(#t)" stroke="#50555f" stroke-width="2.500"/><ellipse cx="186" cy="112" rx="50" ry="17" fill="#17191d" stroke="#5a606c" stroke-width="2.500"/>
+ <path d="M164 58V106a22 8 0 0 0 44 0V58Z" fill="url(#g)"/>${[172,180,189,198].map(x=>`<path d="M${x} 62V110" stroke="#8f6a1e" stroke-width="2.500"/>`).join('')}<ellipse cx="186" cy="58" rx="22" ry="8" fill="#f3d98b" stroke="#a37a26" stroke-width="2"/><ellipse cx="186" cy="58" rx="8" ry="3" fill="#6d5015"/>
+ <path d="M306 104H424L438 136H310Z" fill="url(#r)"/><text x="370" y="128" font-size="22" font-family="Arial,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">MS-800</text><path d="M92 158H468" stroke="#fff" stroke-width="2" opacity=".18"/>`);
+ // DC모터: 까만 앞뒤 판 사이에 회색 허리, 빨간 십자 구멍
+ const peg=x=>`<path d="M${x} 62V100H${x+42}V62Z" fill="url(#l)"/><ellipse cx="${x+21}" cy="62" rx="21" ry="7" fill="#b5b8c1" stroke="#80838c" stroke-width="2"/>`;
+ const motor=wide(`<path d="M480 236C530 240 544 280 520 320S440 384 372 376" fill="none" stroke="#b9bcc6" stroke-width="11" stroke-linecap="round"/><path d="M480 236C530 240 544 280 520 320S440 384 372 376" fill="none" stroke="#f3f3f1" stroke-width="7" stroke-linecap="round"/><rect x="330" y="360" width="46" height="30" rx="5" fill="#f3f3f1" stroke="#a4a7b0" stroke-width="2.500"/>
+ <rect x="132" y="82" width="368" height="206" rx="46" fill="#14161a" stroke="#454a54" stroke-width="2"/>${peg(210)}${peg(370)}<path d="M108 158Q108 96 160 92H440Q486 92 486 140V252Q486 296 440 300H108Z" fill="url(#l)" stroke="#5d606a" stroke-width="2"/>
+ <rect x="56" y="118" width="402" height="222" rx="50" fill="url(#f)" stroke="#50555f" stroke-width="3"/><path d="M104 129H400" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".25"/>${hol(110,229,21)}${hol(404,229,21)}
+ <circle cx="190" cy="229" r="36" fill="#0a0b0d" stroke="#5a606c" stroke-width="3"/><path d="M181 203h18v17h17v18h-17v17h-18v-17h-17v-18h17Z" fill="url(#r)" stroke="#ff8a80" stroke-width="2"/>`);
+ return{ir,cds,touch,ledR,ledY,ledG,servo,motor}})();
+
+</script>
+<script>
+/* 센서·LED·모터 그림은 lesson-kit/src/sensor-art.js */
+const PHOTO=SENSOR_ART;
+
+</script>
+<script>
+/* 블록 표기 도우미와 부품 목록. 블록 이름·단자는 와이즈교육 코디니 교재를 따른다. */
+const st={k:'start'},loop=(...b)=>({k:'loop',b}),rep=(n,...b)=>({k:'rep',n,b}),out=(p,v)=>({k:'out',p,v}),wait=s=>({k:'wait',s}),motor=(l,r=0)=>({k:'motor',l,r}),
+ servo=(p,v)=>({k:'servo',p,v}),say=t=>({k:'say',t}),set=(name,p)=>({k:'set',name,src:{a:p}}),iff=(l,op,r,b,e)=>({k:'if',l,op,r,b,e}),V=n=>({v:n}),D=p=>({d:p});
+const NAME={ledR:'빨강 LED',ledY:'노랑 LED',ledG:'초록 LED',ir:'적외선 센서',cds:'조도 센서',touch:'터치 센서',servo:'서보모터',motor:'DC모터'};
+const portName=p=>p=='L'?'L MOTOR':p=='R'?'R MOTOR':p.startsWith('OUT')?'OUTPUT '+p[3]:'INPUT '+'ABC'[p[2]-1];
+const PARTS=[['led','LED','ledR'],['motor','DC모터','motor'],['ir','적외선 센서','ir'],['cds','조도 센서','cds'],['touch','터치 센서','touch'],['servo','서보모터','servo']].map(([id,name,pic])=>({id,name,pic}));
+
+</script>
+<script>
+/* 가상 키트(Stage), 블록 그리기, 블록 실행기, 조립 그림 */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const newEnv=dev=>({dev,OUT1:0,OUT2:0,OUT3:0,OUT4:0,L:0,R:0,ang:0,dist:28,light:55,press:false,say:'',run:false,seen:new Set});
+const read=(e,k)=>k=='ir'?Math.round(5+180*Math.exp(-e.dist/9)):k=='cds'?Math.round(10+1.8*e.light):k=='touch'?(e.press?0:1):0;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0));
+
+/* ---------- 실행기 ---------- */
+class Stop extends Error{}
+async function runCode(code,e,val,sleep,on=()=>{},voice=()=>{}){
+ const vars={},g=x=>x&&x.f?val(x.f):x;
+ const num=x=>x.v?vars[x.v]??0:x.d?read(e,e.dev[g(x.d)]):x;
+ const put=(k,v)=>{e[k]=v;e.seen.add(k+'='+v)};
+ const go=async list=>{for(const b of list){on(b);
+  if(b.k=='loop'){for(;;){await go(b.b);await sleep(.05)}}
+  else if(b.k=='rep'){const n=clamp(g(b.n),0,100);for(let i=0;i<n;i++)await go(b.b)}
+  else if(b.k=='out'){const p=g(b.p);if((e.dev[p]||'').startsWith('led'))put(p,Number(g(b.v))?1:0)}
+  else if(b.k=='servo'){if(e.dev[g(b.p)]=='servo')put('ang',clamp(g(b.v),-90,90))}
+  else if(b.k=='motor'){for(const m of ['L','R'])if(e.dev[m])put(m,clamp(g(m=='L'?b.l:b.r),-100,100))}
+  else if(b.k=='wait')await sleep(clamp(g(b.s),0,60))
+  else if(b.k=='set')vars[b.name]=read(e,e.dev[g(b.src.a)])
+  else if(b.k=='say'){e.say=b.t;e.seen.add('say').add('say:'+b.t);voice(b.t);await sleep(1.1);e.say=''}
+  else if(b.k=='if'){const l=Number(num(b.l)),r=Number(g(b.r)),o=g(b.op),y=o=='<'?l<r:o=='>'?l>r:l==r;if(y)await go(b.b);else if(b.e)await go(b.e)}
+ }};
+ await go(code)}
+
+/* ---------- 블록 그리기 ---------- */
+function blocks(code){let n=0;
+ const fld=x=>{if(!x||!x.f)return `<b class="v">${esc(x)}</b>`;
+  const lab=x.ans?'빈칸 고르기':'바꿀 수 있는 칸';
+  return x.o?`<select data-f="${x.f}" aria-label="${lab}">${x.ans?'<option value="">?</option>':''}${x.o.map(o=>`<option ${!x.ans&&o==x.v?'selected':''}>${esc(o)}</option>`).join('')}</select>`
+   :`<input data-f="${x.f}" type="number" step="any" value="${x.v}" aria-label="${lab}">`};
+ const chip=(c,h)=>`<span class="chip ${c}">${h}</span>`;
+ const side=x=>x.v?chip('var',esc(x.v)):chip('iot',`디지털 ${fld(x.d)} 번 핀 읽기`);
+ const one=b=>{b.i=n++;const w=(c,h,t='')=>`<div class="bk ${c}" data-b="${b.i}"><div class="ln">${h}</div>${t}</div>`,mouth=l=>`<div class="mouth">${l.map(one).join('')}</div>`;
+  switch(b.k){
+  case 'start':return w('ev','시작버튼을 클릭했을 때');
+  case 'loop':return w('flow','무한 반복하기',mouth(b.b)+'<div class="ft"></div>');
+  case 'rep':return w('flow',`${fld(b.n)} 회 반복 하기`,mouth(b.b)+'<div class="ft"></div>');
+  case 'wait':return w('flow',`멈추기 ${fld(b.s)} <b class="v">초</b>`);
+  case 'out':return w('iot',`디지털 ${fld(b.p)} 번 핀 ${fld(b.v)} 로 정하기`);
+  case 'servo':return w('iot',`${fld(b.p)} 번 서보모터 각도를 ${fld(b.v)} 으로 정하기 (P)`);
+  case 'motor':return w('iot',`모터 1 속도 L1 : ${fld(b.l)} R1 : ${fld(b.r)} 으로 정하기 (P)`);
+  case 'set':return w('var',`<b class="v">${esc(b.name)}</b> 를 ${chip('iot',`아날로그 ${fld(b.src.a)} 번 핀 읽기`)} 로 설정`);
+  case 'say':return w('ai',`음성합성(TTS) <b class="v">한국어</b> <b class="v">“${esc(b.t)}”</b>`);
+  case 'if':return w('flow',`만약 ${side(b.l)} ${fld(b.op)} ${fld(b.r)} 하기`,mouth(b.b)+(b.e?'<div class="ln">아니면</div>'+mouth(b.e):'')+'<div class="ft"></div>');
+  }};
+ return `<div class="code" role="group" aria-label="블록 코딩">${code.map(one).join('')}</div>`}
+const fields=code=>{const r=[],w=o=>{if(o&&typeof o=='object'){if(o.f)r.push(o);else Object.values(o).forEach(w)}};w(code);return r};
+
+/* ---------- 가상 키트 ---------- */
+const LC={ledR:'#ff3b3b',ledY:'#ffc21a',ledG:'#2ee06a'};
+const ART={
+ led:k=>`<circle class="glow" cx="80" cy="49" r="48" fill="${LC[k]}" opacity="0"/><image href="${SENSOR_ART[k]}" x="48" y="16" width="64" height="160"/><circle cx="80" cy="48.600" r="14" fill="#2b2f36"/><circle class="lens" cx="80" cy="48.600" r="13" fill="${LC[k]}" opacity=".3"/>`,
+ ir:()=>`<g class="beam" stroke="#ff7b7b" stroke-width="2.5" stroke-dasharray="4 6" fill="none"><path class="b1"/><path class="b2"/></g><text class="hand" x="80" y="20" font-size="40" text-anchor="middle">✋</text><image href="${SENSOR_ART.ir}" x="56" y="110" width="48" height="120"/>`,
+ cds:()=>`<rect class="sky" x="6" y="4" width="148" height="222" rx="14"/><text class="sun" x="80" y="58" font-size="42" text-anchor="middle">☀️</text><text class="moon" x="80" y="58" font-size="42" text-anchor="middle">🌙</text><image href="${SENSOR_ART.cds}" x="52" y="76" width="56" height="140"/>`,
+ touch:()=>`<image href="${SENSOR_ART.touch}" x="37" y="56" width="86" height="120"/><circle class="pad" cx="80" cy="80.500" r="14.600" fill="#2b2f36" stroke="#8b93a1" stroke-width="2"/><text class="finger" x="86" y="60" font-size="44" text-anchor="middle">👇</text>`,
+ motor:()=>`<image href="${SENSOR_ART.motor}" x="25.700" y="47.100" width="160" height="114.300"/><g class="prop"><rect x="22" y="107.500" width="116" height="10" rx="5" fill="#e0262c" stroke="#fff" stroke-width="1.500"/><rect x="75" y="54.500" width="10" height="116" rx="5" fill="#e0262c" stroke="#fff" stroke-width="1.500"/>${[[34,112.5],[126,112.5],[80,66.5],[80,158.5]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.600" fill="#fff"/>`).join('')}<circle cx="80" cy="112.500" r="12" fill="#ffc21a" stroke="#b97a00" stroke-width="1.500"/><path d="M80 106.500v12M74 112.500h12" stroke="#16181c" stroke-width="3.500"/></g>`,
+ servo:()=>`<path d="M22 112a58 58 0 0 1 116 0" fill="none" stroke="#7d8798" stroke-width="2" stroke-dasharray="3 5"/><text x="80" y="46" font-size="13" text-anchor="middle" class="lbl">0</text><text x="7" y="116" font-size="13" text-anchor="middle" class="lbl">-90</text><text x="153" y="116" font-size="13" text-anchor="middle" class="lbl">90</text><image href="${SENSOR_ART.servo}" x="30.200" y="96.500" width="150" height="107.100"/><g class="arm"><rect x="73" y="56" width="14" height="64" rx="7" fill="#4a3f4f" stroke="#fff" stroke-width="1.500"/><circle cx="80" cy="64" r="3.500" fill="#fff"/><circle cx="80" cy="76" r="3.500" fill="#fff"/><circle cx="80" cy="87" r="1.600" fill="#fff"/><circle cx="80" cy="95" r="1.600" fill="#fff"/></g><circle cx="80" cy="112" r="6" fill="#f0cf78" stroke="#8f6a1e" stroke-width="1.500"/>`};
+class Stage{
+ constructor(el,dev,{manual=false}={}){this.el=el;this.e=newEnv(dev);this.rot=0;this.arm=0;this.t=0;this.L=[];
+  const P=Object.keys(dev);
+  el.innerHTML=`<div class="say" aria-live="polite" hidden></div><div class="cells">${P.map(p=>{const k=dev[p],a=k.startsWith('led')?'led':k;
+   let c='';
+   if(a=='ir')c=`<label>손의 거리<input type="range" data-c="dist" min="0" max="30" value="28"><span class="ends"><i>가까이</i><i>멀리</i></span></label>`;
+   if(a=='cds')c=`<label>주변 밝기<input type="range" data-c="light" min="0" max="100" value="55"><span class="ends"><i>어둡게</i><i>밝게</i></span></label>`;
+   if(a=='touch')c='<button type="button" class="hold" data-c="press">꾹 누르고 있기</button>';
+   if(manual&&a=='led')c=`<div class="row"><button type="button" data-led="1">1 보내기</button><button type="button" data-led="0">0 보내기</button></div>`;
+   if(manual&&a=='motor')c='<label>속도<input type="range" data-c="L" min="-100" max="100" step="10" value="0"><span class="ends"><i>-100</i><i>0</i><i>100</i></span></label>';
+   if(manual&&a=='servo')c='<label>각도<input type="range" data-c="ang" min="-90" max="90" step="15" value="0"><span class="ends"><i>-90</i><i>0</i><i>90</i></span></label>';
+   return `<div class="cell" data-p="${p}"><svg viewBox="${{ir:'0 0 160 232',cds:'0 0 160 232',motor:'10 44 180 134',servo:'-8 32 192 176'}[a]||'0 0 160 180'}" role="img" aria-label="${NAME[k]}">${ART[a](k)}</svg><b>${NAME[k]}</b><small>${portName(p)}</small><output></output>${c}</div>`}).join('')}</div>`;
+  $$('[data-c]',el).forEach(i=>{const k=i.dataset.c;
+   if(k=='press'){const s=v=>ev=>{this.e.press=v;i.classList.toggle('on',v);this.draw()};
+    i.onpointerdown=ev=>{try{i.setPointerCapture(ev.pointerId)}catch(_){}s(true)()};i.onpointerup=i.onpointercancel=i.onblur=s(false);
+    i.onkeydown=ev=>{if(ev.key==' '||ev.key=='Enter'){ev.preventDefault();s(true)()}};i.onkeyup=s(false);i.oncontextmenu=ev=>ev.preventDefault()}
+   else i.oninput=()=>{this.e[k]=Number(i.value);this.draw()}});
+  $$('[data-led]',el).forEach(b=>b.onclick=()=>{this.e[P[0]]=Number(b.dataset.led);this.draw()});
+  this.draw();let last=performance.now();
+  const f=now=>{if(!el.isConnected){this.stop();return}const d=Math.min(.1,(now-last)/1000);last=now;const m=dev.L?this.e.L:this.e.R;
+   if(m){this.rot+=m*d*7;const p=$('.prop',el);if(p)p.setAttribute('transform',`rotate(${this.rot%360} 80 112.500)`)}
+   const a=$('.arm',el);if(a&&this.arm!=this.e.ang){const s=d*300;this.arm+=clamp(this.e.ang-this.arm,-s,s);a.setAttribute('transform',`rotate(${this.arm} 80 112)`)}
+   requestAnimationFrame(f)};requestAnimationFrame(f)}
+ draw(){const e=this.e,el=this.el;
+  for(const c of $$('.cell',el)){const p=c.dataset.p,k=e.dev[p];let o='';
+   if(k.startsWith('led')){const on=e[p];$('.glow',c).setAttribute('opacity',on?.42:0);$('.lens',c).setAttribute('opacity',on?1:.3);o=on?'1 켜짐':'0 꺼짐'}
+   else if(k=='motor')o='속도 '+e[p];else if(k=='servo')o=e.ang+'도';
+   else{o='센서 값 '+read(e,k);
+    if(k=='ir'){const y=100-e.dist*2.1;$('.hand',c).setAttribute('y',y);$('.b1',c).setAttribute('d',`M70 116V${y+6}`);$('.b2',c).setAttribute('d',`M90 ${y+6}V116`);$('.beam',c).setAttribute('opacity',Math.max(.12,read(e,k)/160))}
+    if(k=='cds'){const l=e.light;$('.sky',c).setAttribute('fill',`hsl(${245-l*.45} ${70+l*.2}% ${78+l*.1}%)`);$('.sun',c).setAttribute('opacity',l>=50?1:0);$('.moon',c).setAttribute('opacity',l<50?1:0)}
+    if(k=='touch'){$('.finger',c).setAttribute('y',e.press?86:52);$('.pad',c).setAttribute('fill',e.press?'#d5242c':'#2b2f36')}}
+   const t=$('output',c);if(t.textContent!=o)t.textContent=o}
+  const s=$('.say',el);if(s.textContent!=e.say){s.textContent=e.say;s.hidden=!e.say}
+  this.L.forEach(f=>f(e))}
+ async run(code,val,box){this.stop();const e=this.e,me=this.tok={};
+  Object.assign(e,{OUT1:0,OUT2:0,OUT3:0,OUT4:0,L:0,R:0,ang:0,say:'',run:true,seen:new Set});this.draw();
+  const sleep=s=>new Promise((ok,no)=>{const end=performance.now()+s*1000,t=()=>{if(this.tok!=me)return no(new Stop);this.draw();const r=end-performance.now();r<=0?ok():setTimeout(t,Math.min(r,60))};t()});
+  const on=b=>{$$('.on',box).forEach(x=>x.classList.remove('on'));const x=$(`[data-b="${b.i}"]`,box);x&&x.classList.add('on')};
+  try{await runCode(code,e,val,sleep,on,voice);this.draw()}catch(x){if(!(x instanceof Stop))throw x}
+  if(this.tok==me){e.run=false;this.tok=null;$$('.on',box).forEach(x=>x.classList.remove('on'));this.draw();this.onend&&this.onend()}}
+ stop(){this.tok=null;Object.assign(this.e,{run:false,L:0,R:0,say:''});if(this.el.isConnected)this.draw()}
+}
+let SOUND=false;
+function voice(t){if(!SOUND||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';speechSynthesis.cancel();speechSynthesis.speak(u)}
+
+</script>
+<script>
+/* 저장과 공통 도구 */
+const KEY='codiny-mission-v1';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
+const app=$('#app');let cur=null;
+const wires=dev=>`<table class="wires"><thead><tr><th>부품</th><th>보드 칸</th><th>블록에서 고를 것</th></tr></thead><tbody>${Object.entries(dev).map(([p,k])=>`<tr><td>${NAME[k]}</td><td>${portName(p)}</td><td>${p=='L'?'L1':p}</td></tr>`).join('')}</tbody></table>`;
+
+</script>
+<script>
+/* 센서별 미션 30개: 내용 + 움직이는 장면.
+   W = 빈칸 고르기, X = 처음부터 잘못 들어 있을 수 있는 칸(고치기). no = 틀린 답을 골랐을 때 해 주는 말
+   goals 는 앞에서부터 차례로 이루어진다. tick 은 장면 속 움직임, draw 는 그림, play 는 점검용 손놀림 [상태, 초] */
+const W=(f,o,ans,no)=>({f,v:'',o,ans,no,hint:'-'}),X=(f,v,o,ans,no)=>({f,v,o,ans,no,hint:'-'});
+const G=(x,y,s,c,flip=0,op=1,rot=0)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central" opacity="${op}" transform="${flip?`translate(${2*x} 0) scale(-1 1)`:''}${rot?` rotate(${rot} ${x} ${y})`:''}">${c}</text>`;
+const BG=(a,b,h=180)=>`<rect width="400" height="230" fill="${a}"/><rect y="${h}" width="400" height="${230-h}" fill="${b}"/>`;
+const BUB=(x,y,t)=>{const w=t.length*14+26,q=Math.max(w/2+4,Math.min(396-w/2,x));return `<rect x="${q-w/2}" y="${y-17}" width="${w}" height="34" rx="17" fill="#fff" stroke="#16181c" stroke-width="2"/><text x="${q}" y="${y+1}" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#16181c" font-family="Jua,sans-serif">${t}</text>`};
+const LAMP=(x,y,c,on,r=14)=>`${on?`<circle cx="${x}" cy="${y}" r="${r*2.2}" fill="${c}" opacity=".35"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="${on?c:'#e3e8f0'}" stroke="#56627a" stroke-width="3"/>`;
+const SKY=e=>`hsl(${245-e.light*.45} ${70+e.light*.2}% ${80+e.light*.08}%)`,SUN=e=>e.light>=50?G(345,42,46,'☀️'):G(345,42,42,'🌙');
+const near=e=>read(e,'ir')>70,farr=e=>read(e,'ir')<70,dark=e=>read(e,'cds')<70,lit=e=>read(e,'cds')>120;
+const NEAR={dist:3},FAR={dist:28},DARK={light:5},LIT={light:95},ON={press:true},OFF={press:false};
+const G1='#8fd18a',G2='#e8cf9a';
+
+const MS={
+led:[
+{id:'led1',ic:'💎',t:'캄캄한 동굴',story:'동굴이 너무 캄캄해요! LED를 켜서 숨어 있는 보물을 찾아요.',easy:'LED에게 숫자를 보내요. 켜는 숫자는 무엇일까요?',dev:{OUT1:'ledY'},
+ c:[st,out('OUT1',W('a',['0','1'],'1',{0:'0은 끄기예요. 동굴이 아직도 캄캄해요!'}))],
+ goals:[['동굴에 불 켜기',e=>e.OUT1==1]],learn:'1은 켜기, 0은 끄기예요.',play:[[{},1]],
+ draw:e=>BG(e.OUT1?'#fff0b3':'#c3bde6',e.OUT1?'#ecc48c':'#a9a1d6')+(e.OUT1?G(300,165,62,'💎')+G(230,175,40,'👑')+G(120,50,34,'🦇')+BUB(110,100,'우아, 보물이다!'):G(290,160,18,'✨',0,.5)+BUB(110,100,'아무것도 안 보여…'))+G(90,160,58,'🧒')+LAMP(140,150,'#ffc21a',e.OUT1)},
+{id:'led2',ic:'🌟',t:'반딧불이 춤',story:'반딧불이가 깜빡깜빡 춤추고 싶어 해요. 켰다가 껐다가를 반복해요.',easy:'켜기 → 잠깐 멈추기 → 끄기 → 잠깐 멈추기를 계속해요.',dev:{OUT1:'ledG'},
+ c:[st,loop(out('OUT1',1),wait(.5),out('OUT1',W('a',['0','1'],'0',{1:'켜고 또 켰어요! 계속 켜져 있어서 깜빡이지 않아요.'})),wait(.5))],
+ goals:[['3번 깜빡이기',(e,m)=>m.n>=3]],learn:'켜기와 끄기를 번갈아 하면 깜빡여요.',play:[[{},4]],
+ draw:(e,m)=>{const x=200+Math.sin(m.t*2)*(m.n>1?70:0),y=95+Math.cos(m.t*3)*(m.n>1?25:0);return BG('#c5d0ff','#a5dfa6')+G(60,45,36,'🌙')+G(70,165,60,'🌳')+G(340,165,60,'🌳')+LAMP(x,y+20,'#ffe14d',e.OUT1,16)+G(x,y-6,40,'🐝')+(m.n>=2?G(140,175,34,'🐸')+G(270,175,34,'🐰')+BUB(200,30,'와, 예쁘다!'):'')}},
+{id:'led3',ic:'🚀',t:'로켓 발사 신호',story:'로켓이 떠나요! 빨간불 → 노란불 → 초록불 차례로 켜요. 초록불이 켜지면 바로 날아가요.',easy:'조각을 순서대로 눌러요.',dev:{OUT1:'ledR',OUT2:'ledY',OUT3:'ledG'},
+ pieces:[['🔴 빨간불 켜기',[out('OUT1',1),wait(1)]],['🟡 노란불 켜기',[out('OUT2',1),wait(1)]],['🟢 초록불 켜기',[out('OUT3',1),wait(1)]]],c:p=>[st,...p],
+ no:'신호 순서가 달라서 로켓이 깜짝 놀랐어요! 빨강, 노랑, 초록 순서예요.',
+ goals:[['빨강, 노랑, 초록 순서로 켜고 발사하기',(e,m)=>m.ord=='123'&&m.y>100]],learn:'코딩은 위에서 아래로, 순서대로 실행돼요.',play:[[{},6]],
+ tick:(e,m,d)=>{m.y=(m.y||0)+(e.OUT3?d*110:0)},
+ draw:(e,m)=>BG('#bfe3ff',G1)+G(330,50,40,'🌕')+LAMP(80,55,'#ff3b3b',e.OUT1)+LAMP(80,100,'#ffc21a',e.OUT2)+LAMP(80,145,'#2ee06a',e.OUT3)+G(220,150-(m.y||0),70,'🚀',0,1)+(e.OUT3?G(220,195,40,'💨')+(m.y>90?BUB(230,110,'출발! 슝~'):''):BUB(300,120,'준비 중…'))},
+{id:'led4',ic:'🚦',t:'고장 난 신호등',fix:1,story:'큰일이에요! 빨간불과 초록불이 한꺼번에 켜져서 모두 헷갈려요. 잘못된 칸을 찾아 고쳐요.',easy:'빨간불을 켤 때 초록불은 꺼야 해요.',dev:{OUT1:'ledR',OUT2:'ledG'},
+ c:[st,loop(out('OUT1',1),out('OUT2',X('a','1',['0','1'],'0',{1:'빨간불과 초록불이 같이 켜졌어요. 먼저 실행해서 어느 불이 이상한지 보세요.'})),wait(2),out('OUT1',X('b','0',['0','1'],'0',{1:'이 칸은 처음에 맞았어요! 초록불일 때 빨간불은 꺼야 해요.'})),out('OUT2',1),wait(2))],
+ goals:[['빨간불만 켜지기',e=>e.OUT1==1&&!e.OUT2],['초록불만 켜지기',e=>!e.OUT1&&e.OUT2==1]],learn:'LED가 두 개면 하나를 켤 때 다른 하나를 끄는 것도 잊지 마요.',play:[[{},6]],
+ tick:(e,m,d)=>{const b=e.OUT1&&e.OUT2;m.c=(m.c||0)+(e.OUT1&&!b?d*190:0);m.p=(m.p||0)+(e.OUT2&&!b?d*60:0)},
+ draw:(e,m)=>{const b=e.OUT1&&e.OUT2;return BG('#d9f1ff','#c3cbd8',110)+[150,180,210,240].map(x=>`<rect x="${x}" y="115" width="16" height="110" fill="#fff"/>`).join('')+`<rect x="318" y="20" width="44" height="88" rx="10" fill="#2b2f36"/>`+LAMP(340,44,'#ff3b3b',e.OUT1)+LAMP(340,84,'#2ee06a',e.OUT2)+G(b?100:((m.c||0)+60)%460-20,175,52,'🚗',1)+G(200,b?110:218-((m.p||0)%120),44,b?'😵':'🚶')+(b?BUB(110,60,'빵빵! 누가 가는 거야?'):'')}},
+{id:'led5',ic:'🎂',t:'콩이의 생일 케이크',story:'강아지 콩이가 세 살이 됐어요! 촛불을 3번 깜빡이고 축하해 줘요.',easy:'몇 번 반복할지, 끄는 숫자는 무엇인지 골라요.',dev:{OUT1:'ledY'},
+ c:[st,rep(W('n',['1','3','10'],'3',{1:'한 번만 깜빡였어요. 콩이는 세 살이에요!',10:'으악, 열 번이나! 콩이는 열 살이 아니라 세 살이에요.'}),out('OUT1',1),wait(.4),out('OUT1',W('a',['0','1'],'0',{1:'촛불이 꺼지지 않아서 깜빡이지 않아요.'})),wait(.4)),say('생일 축하해!')],
+ goals:[['촛불을 꼭 3번 깜빡이고 축하하기',(e,m)=>m.n==3&&m.says.length>0]],learn:'“회 반복 하기” 블록은 정한 횟수만큼 되풀이해요.',play:[[{},10]],
+ draw:(e,m)=>BG('#ffe3ee','#f3b9cd')+G(200,150,88,'🎂')+LAMP(200,82,'#ffc21a',e.OUT1,11)+G(90,155,60,'🐶')+(m.says.length?BUB(200,35,'생일 축하해!')+G(320,60,44,'🎈')+G(60,60,44,'🎉')+G(320,160,50,'🎁'):'')+`<text x="322" y="${m.says.length?108:60}" font-size="20" text-anchor="middle" fill="#16181c" font-family="Jua,sans-serif">${m.n}번 깜빡</text>`}],
+motor:[
+{id:'motor1',ic:'🐻',t:'더위 먹은 곰',story:'곰이 너무 더워서 땀을 뻘뻘 흘려요. 선풍기를 돌려 줘요!',easy:'모터의 속도를 정해요. 0은 멈춤이에요.',dev:{L:'motor'},
+ c:[st,motor(W('a',['0','50'],'50',{0:'속도 0은 멈춤이에요. 곰이 아직도 더워요!'}))],
+ goals:[['선풍기 돌리기',e=>e.L==50]],learn:'속도가 0보다 크면 모터가 돌아요.',play:[[{},1]],
+ draw:(e,m)=>BG(e.L?'#cdf0ff':'#ffd9b0',G2)+G(290,150,84,'🐻')+(e.L?G(200,120,40,'💨',1)+BUB(300,60,'아, 시원해!'):G(330,115,30,'💦')+BUB(290,60,'더워, 더워…'))+FAN(100,110,m.rot)},
+{id:'motor2',ic:'🐌',t:'달팽이의 회전목마',story:'겁 많은 달팽이가 회전목마를 타요. 아주 천천히 돌려 줘요.',easy:'숫자가 작으면 천천히, 크면 빠르게 돌아요.',dev:{L:'motor'},
+ c:[st,motor(W('a',['10','100'],'10',{100:'으아아! 너무 빨라서 달팽이가 어질어질해요.'})),wait(3),motor(0)],
+ goals:[['천천히 태워 주기',e=>e.L>0&&e.L<=20],['안전하게 멈추기',e=>e.L==0]],learn:'속도 숫자가 작을수록 천천히 돌아요.',play:[[{},5]],
+ draw:(e,m)=>{const a=m.rot*Math.PI/180,x=200+Math.cos(a)*110,y=160+Math.sin(a)*22,f=e.L>50;return BG('#e4dcff',G1)+`<path d="M80 75L200 20L320 75Z" fill="#ef5a6f"/><path d="M140 75L200 20L260 75Z" fill="#fff"/><rect x="194" y="75" width="12" height="100" fill="#e0a92e"/><ellipse cx="200" cy="180" rx="150" ry="30" fill="#f3c553"/>`+G(400-x,320-y-10,40,'🎠')+G(x,y-10,f?50:46,f?'😵':'🐌',Math.sin(a)>0?1:0)+(f?BUB(200,110,'어지러워어어!'):e.L?BUB(200,110,'재미있다~'):'')}},
+{id:'motor3',ic:'🐵',t:'원숭이 엘리베이터',story:'원숭이가 바나나를 따러 가요. 올라가서, 멈춰서 바나나를 따고, 내려와요.',easy:'조각을 순서대로 눌러요. 빼기(-)는 반대로 돌기예요.',dev:{L:'motor'},
+ pieces:[['⬆️ 올라가기 (속도 50)',[motor(50),wait(2)]],['✋ 멈춰서 바나나 따기 (속도 0)',[motor(0),wait(1)]],['⬇️ 내려오기 (속도 -50)',[motor(-50),wait(2)]]],c:p=>[st,...p,motor(0)],
+ no:'원숭이가 바나나를 못 땄어요! 먼저 올라가고, 위에서 멈춰야 딸 수 있어요.',
+ goals:[['바나나 따서 내려오기',(e,m)=>m.ban&&m.y<12]],learn:'빼기(-)를 붙이면 모터가 반대로 돌아요.',play:[[{},7]],
+ tick:(e,m,d)=>{m.y=clamp((m.y||0)+e.L*d,0,95);m.s=e.L==0&&m.y>80?(m.s||0)+d:0;if(m.s>.4)m.ban=1},
+ draw:(e,m)=>{const y=165-(m.y||0);return BG('#d5f1ff',G1)+G(290,110,150,'🌴')+(m.ban?'':G(215,62,36,'🍌'))+`<path d="M150 10V${y+18}" stroke="#6b5136" stroke-width="4"/><rect x="118" y="${y+18}" width="64" height="14" rx="5" fill="#b07a3c"/>`+G(150,y-4,46,'🐵')+(m.ban?G(182,y+2,30,'🍌'):'')+(m.ban&&m.y<12?BUB(90,100,'냠냠, 맛있다!'):'')}},
+{id:'motor4',ic:'🚂',t:'거꾸로 가는 기차',fix:1,story:'기차가 자꾸 뒤로만 가요! 잘못된 칸을 고쳐서 놀이공원까지 데려다줘요.',easy:'빼기(-)가 붙으면 반대로 움직여요.',dev:{L:'motor'},
+ c:[st,motor(X('a','-50',['-50','0','50'],'50',{'-50':'빼기(-)가 붙어 있어서 뒤로 가요!',0:'0은 멈춤이에요. 기차가 꼼짝도 안 해요.'})),wait(X('w','3',['0','3'],'3',{0:'0초면 달릴 시간이 없어요. 이 칸은 처음에 맞았어요!'})),motor(0)],
+ goals:[['놀이공원에 도착해서 멈추기',(e,m)=>m.x>270&&e.L==0]],learn:'더하기 쪽은 앞으로, 빼기 쪽은 뒤로 돌아요.',play:[[{},5]],
+ tick:(e,m,d)=>{m.x=clamp((m.x??80)+e.L*d*1.55,30,318)},
+ draw:(e,m)=>BG('#d9f3ff',G1)+G(345,120,90,'🎡')+G(40,125,60,'🌵')+`<path d="M0 196H400M0 206H400" stroke="#7b5b3a" stroke-width="5"/>`+G(m.x??80,166,62,'🚂',1)+((m.x??80)<=34?BUB(120,70,'어? 뒤로 왔잖아!'):m.x>270&&!e.L?BUB(210,60,'놀이공원 도착!'):'')},
+{id:'motor5',ic:'🧦',t:'빙글빙글 세탁기',story:'더러운 양말을 빨아요. 앞으로 돌고 뒤로 돌기를 3번 하고 멈춰요.',easy:'반복 횟수, 반대로 도는 숫자, 멈추는 숫자를 골라요.',dev:{L:'motor'},
+ c:[st,rep(W('n',['1','3'],'3',{1:'한 번만 돌렸더니 양말이 아직 더러워요.'}),motor(60),wait(1),motor(W('a',['60','-60'],'-60',{60:'같은 쪽으로만 돌아서 양말이 배배 꼬였어요!'})),wait(1)),motor(W('b',['0','60'],'0',{60:'세탁기가 멈추지 않아요! 양말을 꺼낼 수 없어요.'}))],
+ goals:[['앞뒤로 돌리기',(e,m)=>m.turn>=1],['3번 하고 멈추기',(e,m)=>m.turn==3&&e.L==0]],learn:'반복 블록을 쓰면 긴 코딩도 짧아져요.',play:[[{},9]],
+ tick:(e,m)=>{if(e.L<0&&m.pl>0)m.turn=(m.turn||0)+1;m.pl=e.L},
+ draw:(e,m)=>{const k=m.turn||0;return BG('#e2f4ff','#c9d3e2')+`<rect x="120" y="18" width="160" height="185" rx="16" fill="#fff" stroke="#8fa0b8" stroke-width="4"/><circle cx="200" cy="120" r="62" fill="#a9dcff" stroke="#5f7390" stroke-width="8"/><g transform="rotate(${m.rot} 200 120)">${G(200,95,50,'🧦')+G(225,140,34,'🧦')+G(170,140,22,'💦')}</g>`+`<text x="200" y="42" font-size="18" text-anchor="middle" dominant-baseline="central" fill="#16181c" font-family="Jua,sans-serif">${k}번 왔다 갔다</text>`+(k==3&&!e.L?BUB(335,80,'반짝반짝!')+G(330,140,50,'✨'):G(60,150,48,k<3?'🙊':'😀'))}}],
+ir:[
+{id:'ir1',ic:'🐟',t:'생선을 지켜라!',story:'누가 생선을 가져가려고 해요! 손이 가까이 오면 고양이 로봇이 “야옹!” 하게 해요.',easy:'가까우면 센서 값이 커져요. 100이 넘을 때도 있어요.',dev:{IN1:'ir'},
+ c:[st,loop(set('적외선 센서값','IN1'),iff(V('적외선 센서값'),'>',W('n',['70','999'],'70',{999:'센서 값은 999까지 커지지 않아요. 고양이가 쿨쿨 자고 있어요!'}),[say('야옹!')]))],
+ goals:[['손이 멀 때 조용한지 보기',(e,m)=>farr(e)&&m.q>=1],['손을 가까이 옮겨서 “야옹!” 듣기',e=>near(e)&&e.say]],learn:'가까울수록 적외선 센서 값이 커져요.',play:[[FAR,2],[NEAR,2]],
+ draw:e=>BG('#fff1cf',G2)+G(80,175,44,'🐟')+G(150,140,80,e.say?'🙀':near(e)?'😺':'😴')+G(200+e.dist*5.6,170,50,'🖐️',0)+(e.say?BUB(170,55,'야옹! 내 거야!'):farr(e)?BUB(150,60,'쿨쿨…'):'')},
+{id:'ir2',ic:'👻',t:'유령 탐지기',story:'유령이 가까이 오면 빨간불이 켜지는 탐지기를 만들어요. 멀어지면 꺼져요.',easy:'가까우면 센서 값이 커질까요, 작아질까요?',dev:{IN1:'ir',OUT1:'ledR'},
+ c:[st,loop(set('적외선 센서값','IN1'),iff(V('적외선 센서값'),W('o',['>','<'],'>',{'<':'유령이 멀리 있는데 불이 켜졌어요! 가까우면 값이 커져요.'}),70,[out('OUT1',1)],[out('OUT1',0)]))],
+ goals:[['유령(손)을 가까이 옮겨서 불 켜기',e=>near(e)&&e.OUT1==1],['유령을 멀리 보내서 불 끄기',e=>farr(e)&&e.OUT1==0]],learn:'“>”는 크다, “<”는 작다예요. 벌어진 쪽이 큰 수!',play:[[FAR,1],[NEAR,1],[FAR,1]],
+ draw:e=>BG('#dcd6ff','#bdb3f0')+G(70,160,58,near(e)?'😱':'🧒')+LAMP(130,130,'#ff3b3b',e.OUT1,18)+G(170+e.dist*6.5,110+Math.sin(Date.now()/300)*8,70,'👻')+(e.OUT1&&near(e)?BUB(110,45,'유령이다!'):'')},
+{id:'ir3',ic:'🧼',t:'손 씻기 로봇',story:'손을 대면 손 씻는 순서를 말해 주는 로봇이에요. 물 묻히기 → 비누칠 → 헹구기 → 닦기!',easy:'조각을 순서대로 누르고, 실행한 다음 손을 가까이 옮겨요.',dev:{IN1:'ir'},
+ pieces:[['💧 물을 묻혀요',[say('물을 묻혀요')]],['🧼 비누칠해요',[say('비누칠해요')]],['🚿 물로 헹궈요',[say('물로 헹궈요')]],['🧻 수건으로 닦아요',[say('수건으로 닦아요')]]],c:p=>[st,loop(set('적외선 센서값','IN1'),iff(V('적외선 센서값'),'>',70,p))],
+ no:'손이 아직 미끌미끌해요! 물, 비누, 헹구기, 닦기 순서예요.',
+ goals:[['손을 가까이 옮겨서 끝까지 듣기',(e,m)=>m.says.join().startsWith('물을 묻혀요,비누칠해요,물로 헹궈요,수건으로 닦아요')]],learn:'만약 블록 안에 여러 일을 순서대로 넣을 수 있어요.',play:[[NEAR,7]],
+ draw:(e,m)=>{const I={'물을 묻혀요':'💧','비누칠해요':'💦','물로 헹궈요':'🚿','수건으로 닦아요':'🧻'};return BG('#d8f6f3','#a9d8e8')+G(90,140,86,'🤖')+(e.say?BUB(150,50,e.say)+G(215,120,48,I[e.say]||''):BUB(130,50,'손을 씻자!'))+G(215+e.dist*4.5,172,54,m.says.length>=4?'✨':'🖐️')}},
+{id:'ir4',ic:'🐶',t:'시끄러운 강아지 로봇',fix:1,story:'아무도 없는데 강아지 로봇이 계속 짖어요! 손님이 가까이 올 때만 짖게 고쳐요.',easy:'기준 숫자가 너무 작으면 언제나 “크다”가 돼요.',dev:{IN1:'ir'},
+ c:[st,loop(set('적외선 센서값','IN1'),iff(V('적외선 센서값'),X('o','>',['>','<'],'>',{'<':'이 칸은 처음에 맞았어요. 가까우면 값이 커지니까 “>”예요.'}),X('n','1',['1','70'],'70',{1:'센서 값은 멀리 있어도 1보다 커요. 그래서 계속 짖어요!'}),[say('멍멍!')]))],
+ goals:[['손이 멀 때 조용히 있기',(e,m)=>farr(e)&&m.q>=1],['손이 가까이 오면 짖기',e=>near(e)&&e.say]],learn:'기준 숫자는 “멀 때 값”과 “가까울 때 값” 사이로 정해요.',play:[[FAR,2],[NEAR,2]],
+ draw:e=>BG('#e0f5d8',G1)+G(60,120,90,'🏠')+G(140,165,60,'🐶')+(e.say?BUB(150,100,'멍멍!'):'')+G(200+e.dist*5.6,150,56,'🧍')+(e.say&&farr(e)?BUB(320,70,'아이 시끄러워!'):'')},
+{id:'ir5',ic:'🧹',t:'착한 로봇 청소기',story:'로봇 청소기가 바닥을 닦아요. 아기 고양이가 앞에 오면 부딪히지 않게 멈춰요.',easy:'가까우면 멈추고, 아니면 달려요.',dev:{IN1:'ir',L:'motor'},
+ c:[st,loop(set('적외선 센서값','IN1'),iff(V('적외선 센서값'),W('o',['>','<'],'>',{'<':'거꾸로예요! 고양이가 가까우면 센서 값이 커져요.'}),70,[motor(W('a',['0','30'],'0',{30:'안 돼요! 고양이가 앞에 있는데 달려요.'}))],[motor(W('b',['0','30'],'30',{0:'길이 비었는데 가만히 있어요. 청소가 안 돼요!'}))]))],
+ goals:[['앞이 비었을 때 청소하기',e=>farr(e)&&e.L==30],['고양이(손)가 가까이 오면 멈추기',e=>near(e)&&e.L==0]],learn:'“아니면”을 쓰면 두 가지 경우를 모두 정할 수 있어요.',play:[[FAR,1],[NEAR,1]],
+ tick:(e,m,d)=>{m.x=(m.x||0)+e.L*d*4},
+ draw:(e,m)=>{const o=(m.x||0)%80;return BG('#fff3e4','#f3d3ab',130)+[0,1,2,3,4,5].map(i=>`<path d="M${i*80-o} 130V230" stroke="#c09a70" stroke-width="3"/>`).join('')+G(330,70,50,'🌵')+`<ellipse cx="90" cy="180" rx="52" ry="24" fill="#39404c"/><ellipse cx="90" cy="172" rx="52" ry="24" fill="#eef1f5" stroke="#39404c" stroke-width="3"/>`+LAMP(90,170,'#2ee06a',e.L,8)+(e.L?G(24,178,30,'💨'):'')+G(170+e.dist*7,165,54,'🐱')+(near(e)?BUB(230,90,e.L?'으악, 비켜!':'고마워, 야옹~'):'')}}],
+cds:[
+{id:'cds1',ic:'🦉',t:'부엉이 깨우기',story:'부엉이는 밤에 일어나요. 어두워지면 “부엉! 밤이다!” 하고 일어나게 해요.',easy:'어두우면 센서 값이 작아져요.',dev:{IN1:'cds'},
+ c:[st,loop(set('조도 센서값','IN1'),iff(V('조도 센서값'),W('o',['<','>'],'<',{'>':'낮인데 부엉이가 깨 버렸어요! 어두우면 값이 작아져요.'}),70,[say('부엉! 밤이다!')]))],
+ goals:[['낮에는 조용히 자기',(e,m)=>!dark(e)&&m.q>=1],['어둡게 해서 부엉이 깨우기',e=>dark(e)&&e.say]],learn:'어두우면 작은 숫자, 밝으면 큰 숫자예요.',play:[[LIT,2],[DARK,2]],
+ draw:e=>BG(SKY(e),'#a9dfa3')+SUN(e)+G(120,120,150,'🌳')+(e.say?G(230,120,70,'🦉')+BUB(230,50,e.say):G(230,120,70,'🦉',0,.55)+BUB(240,60,'쿨쿨…'))},
+{id:'cds2',ic:'🧚',t:'요정의 밤 등불',story:'요정이 밤에 길을 잃지 않게 해 줘요. 어두우면 등불을 켜고, 밝으면 꺼요.',easy:'켜기는 1, 끄기는 0이에요.',dev:{IN1:'cds',OUT1:'ledY'},
+ c:[st,loop(set('조도 센서값','IN1'),iff(V('조도 센서값'),'<',70,[out('OUT1',W('a',['0','1'],'1',{0:'캄캄한데 등불이 꺼져 있어요. 요정이 넘어졌어요!'}))],[out('OUT1',W('b',['0','1'],'0',{1:'밝은 낮에도 등불이 켜져 있어요. 전기가 아까워요!'}))]))],
+ goals:[['밤으로 바꿔서 등불 켜기',e=>dark(e)&&e.OUT1==1],['낮으로 바꿔서 등불 끄기',e=>!dark(e)&&e.OUT1==0]],learn:'가로등도 이렇게 스스로 켜지고 꺼져요.',play:[[LIT,1],[DARK,1],[LIT,1]],
+ draw:e=>BG(SKY(e),'#a9dfa3')+SUN(e)+G(60,165,56,'🍄')+`<rect x="196" y="100" width="8" height="85" fill="#5a4632"/>`+LAMP(200,92,'#ffc21a',e.OUT1,20)+G(290,135,62,'🧚')+(dark(e)?BUB(290,75,e.OUT1?'길이 보여요!':'아야! 안 보여요'):'')},
+{id:'cds3',ic:'🎭',t:'깜깜 인형극',story:'교실이 어두워지면 인형극을 시작해요. 막을 열고, 조명을 켜고, 인사해요.',easy:'조각을 순서대로 누르고, 실행한 다음 어둡게 해요.',dev:{IN1:'cds',OUT1:'ledY',OUT4:'servo'},
+ pieces:[['🎪 막 열기 (90도)',[servo('OUT4',90),wait(1)]],['💡 조명 켜기',[out('OUT1',1),wait(1)]],['🙋 인사하기',[say('공연을 시작합니다!')]]],c:p=>[st,loop(set('조도 센서값','IN1'),iff(V('조도 센서값'),'<',70,p))],
+ no:'관객이 어리둥절해요! 막을 열고, 조명을 켜고, 마지막에 인사해요.',
+ goals:[['어둡게 해서 인형극 시작하기',(e,m)=>m.a&&m.b]],learn:'센서 하나로 여러 부품을 차례로 움직일 수 있어요.',play:[[DARK,5]],
+ tick:(e,m)=>{if(e.OUT1&&m.a==null)m.a=e.ang==90;if(e.say&&m.b==null)m.b=!!e.OUT1&&e.ang==90},
+ draw:(e,m)=>{const w=e.ang==90?50:200;return BG('#ffdcb8','#f0b98a')+(e.OUT1?'<path d="M200 0L110 185H290Z" fill="#fff3b0"/>':'<rect width="400" height="185" fill="#cfc4ee"/>')+G(160,145,62,'🐰')+G(240,145,62,'🦊')+`<rect width="${w}" height="190" fill="#ff7b8a"/><rect x="${400-w}" width="${w}" height="190" fill="#ff7b8a"/><rect width="400" height="20" fill="#f0566a"/>`+(e.say?BUB(200,60,e.say):'')+G(120,212,30,'👦')+G(200,212,30,'👧')+G(280,212,30,'🧒')+(m.says.length&&!e.say?G(200,60,40,'👏'):'')}},
+{id:'cds4',ic:'🧛',t:'햇빛이 무서운 드라큘라',fix:1,story:'꼬마 드라큘라의 알람이 고장 났어요! 어두울 때 울려요. 해가 떠서 밝을 때 울리게 고쳐요.',easy:'밝으면 센서 값이 커져요.',dev:{IN1:'cds'},
+ c:[st,loop(set('조도 센서값','IN1'),iff(V('조도 센서값'),X('o','<',['<','>'],'>',{'<':'“<”는 작을 때예요. 그래서 어두운 밤에 울려요!'}),X('n','120',['1','120'],'120',{1:'기준이 1이면 밤에도 울려요. 이 칸은 처음에 맞았어요!'}),[say('해 떴다! 숨어!')]))],
+ goals:[['밤에는 신나게 놀기 (조용히)',(e,m)=>dark(e)&&m.q>=1],['밝게 해서 알람 듣기',e=>lit(e)&&e.say]],learn:'“>”와 “<”를 바꾸면 정반대로 움직여요.',play:[[DARK,2],[LIT,2]],
+ draw:e=>BG(SKY(e),'#c9bdf0')+SUN(e)+G(70,115,100,'🏰')+(lit(e)?(e.say?G(230,160,56,'🦇')+BUB(230,95,e.say):G(230,150,76,'🧛')+BUB(230,85,'앗, 뜨거워!')):G(230,150,76,'🧛')+BUB(230,85,e.say?'응? 밤인데?':'밤이 좋아!'))},
+{id:'cds5',ic:'🌻',t:'해바라기 로봇',story:'해가 뜨면 고개를 들고, 밤이 되면 고개를 숙이는 해바라기를 만들어요.',easy:'밝을 때 90도로 고개를 들고, 어두울 때 0도로 숙여요.',dev:{IN1:'cds',OUT4:'servo'},
+ c:[st,loop(set('조도 센서값','IN1'),iff(V('조도 센서값'),W('o',['>','<'],'>',{'<':'첫 번째 만약은 “밝을 때”예요. 밝으면 값이 커요.'}),120,[servo('OUT4',W('a',['0','90'],'90',{0:'0도는 고개를 숙인 자리예요. 해님을 못 봐요!'}))]),iff(V('조도 센서값'),W('q',['>','<'],'<',{'>':'두 번째 만약은 “어두울 때”예요. 어두우면 값이 작아요.'}),70,[servo('OUT4',0)]))],
+ goals:[['밝게 해서 고개 들기',e=>lit(e)&&e.ang==90],['어둡게 해서 고개 숙이기',e=>dark(e)&&e.ang==0]],learn:'만약 블록 두 개로 낮과 밤을 따로 정했어요.',play:[[LIT,1],[DARK,1]],
+ tick:(e,m,d)=>{m.k=(m.k||0)+(e.ang/90-(m.k||0))*Math.min(1,d*6)},
+ draw:(e,m)=>{const k=m.k||0,x=200+(1-k)*45,y=65+(1-k)*60;return BG(SKY(e),'#a9dfa3')+SUN(e)+`<path d="M200 200Q190 ${90+(1-k)*10} ${x} ${y}" stroke="#2f8a3d" stroke-width="10" fill="none"/>`+G(170,165,34,'🌿')+G(x,y,76,'🌻')+(k>.9?BUB(110,60,'해님, 안녕!'):dark(e)?BUB(120,80,'잘 자요…'):'')}}],
+touch:[
+{id:'touch1',ic:'🍕',t:'딩동! 피자 왔어요',story:'피자가 도착했어요! 초인종을 누르면 “딩동!” 소리가 나게 해요.',easy:'이 센서는 거꾸로예요. 누르면 0이에요!',dev:{IN1:'touch'},
+ c:[st,loop(iff(D('IN1'),'=',W('n',['0','1'],'0',{1:'아무도 안 눌렀는데 계속 울려요! 누르면 0이에요.'}),[say('딩동!')]))],
+ goals:[['누르지 않고 조용한지 보기',(e,m)=>!e.press&&m.q>=1],['초인종을 눌러서 “딩동!” 듣기',e=>e.press&&e.say]],learn:'터치 센서는 누르면 0, 안 누르면 1이에요.',play:[[OFF,2],[ON,2]],
+ draw:(e,m)=>BG('#ffe9c9',G2)+`<rect x="60" y="40" width="100" height="145" rx="6" fill="#a8683a"/><circle cx="145" cy="118" r="6" fill="#ffc21a"/><circle cx="195" cy="110" r="14" fill="${e.press?'#d5242c':'#fff'}" stroke="#16181c" stroke-width="3"/>`+G(270,140,76,e.press?'🙋':'🧑')+G(335,160,50,'🍕')+(e.say?BUB(190,60,e.press?'딩동!':'딩동! 응? 누구야?'):'')},
+{id:'touch2',ic:'🚒',t:'삐뽀삐뽀 소방차',story:'소방차의 버튼을 만들어요. 누르고 있으면 빨간불이 켜지고, 떼면 꺼져요.',easy:'눌렀을 때와 아닐 때, LED를 켤지 끌지 골라요.',dev:{IN1:'touch',OUT1:'ledR'},
+ c:[st,loop(iff(D('IN1'),'=',0,[out('OUT1',W('a',['0','1'],'1',{0:'눌렀는데 불이 안 켜져요. 켜기는 1이에요.'}))],[out('OUT1',W('b',['0','1'],'0',{1:'손을 뗐는데 불이 안 꺼져요. 끄기는 0이에요.'}))]))],
+ goals:[['꾹 눌러서 불 켜기',e=>e.press&&e.OUT1==1],['손을 떼서 불 끄기',e=>!e.press&&e.OUT1==0]],learn:'누르는 동안만 움직이는 버튼을 만들었어요.',play:[[OFF,1],[ON,1],[OFF,1]],
+ tick:(e,m,d)=>{m.x=clamp((m.x||0)+(e.OUT1&&e.press?d*70:0),0,190)},
+ draw:(e,m)=>{const x=80+(m.x||0);return BG('#d9f0ff','#c3cbd8')+G(350,120,80,'🏠')+(m.x>=190?G(330,80,34,'💦'):G(350,70,40,'🔥'))+G(x,165,76,'🚒',1)+LAMP(x+4,118,'#ff3b3b',e.OUT1,10)+(e.OUT1&&e.press?BUB(x,75,'삐뽀삐뽀!'):'')}},
+{id:'touch3',ic:'🍔',t:'햄버거 로봇',story:'버튼을 누르면 로봇이 햄버거를 만들어요. 아래 빵 → 고기 → 치즈 → 위 빵 순서예요.',easy:'조각을 순서대로 누르고, 실행한 다음 버튼을 눌러요.',dev:{IN1:'touch'},
+ pieces:[['🍞 아래 빵',[say('아래 빵!')]],['🥩 고기',[say('고기!')]],['🧀 치즈',[say('치즈!')]],['🍞 위 빵',[say('위 빵!')]]],c:p=>[st,loop(iff(D('IN1'),'=',0,p))],
+ no:'하하, 이상한 햄버거가 나왔어요! 이야기 속 순서를 다시 읽어 봐요.',
+ goals:[['버튼을 눌러서 햄버거 완성하기',(e,m)=>m.says.join().startsWith('아래 빵!,고기!,치즈!,위 빵!')]],learn:'순서가 바뀌면 결과도 달라져요.',play:[[ON,6]],
+ draw:(e,m)=>{let y=178;const L=m.says.slice(0,4).map(s=>{const f={'아래 빵!':[22,'#e2a04a',''],'고기!':[20,'#7a4526',''],'치즈!':[12,'#ffd02e',''],'위 빵!':[34,'#eaa94f','t']}[s];y-=f[0];return f[2]?`<path d="M190 ${y+34}Q190 ${y} 260 ${y}Q330 ${y} 330 ${y+34}Z" fill="${f[1]}" stroke="#7a4a18" stroke-width="2"/>`:`<rect x="${s=='치즈!'?184:192}" y="${y}" width="${s=='치즈!'?152:136}" height="${f[0]}" rx="8" fill="${f[1]}" stroke="#7a4a18" stroke-width="2"/>`}).join('');
+  return BG('#fff3dc','#f2c493')+G(80,140,86,'🤖')+`<ellipse cx="260" cy="180" rx="96" ry="12" fill="#fff"/>`+L+(e.say?BUB(110,60,e.say):m.says.length<4?BUB(110,60,'주문하세요!'):BUB(110,60,'나왔습니다!'))}},
+{id:'touch4',ic:'🍭',t:'솜사탕 기계 고치기',fix:1,story:'솜사탕 기계가 거꾸로예요! 안 누르면 돌고, 누르면 멈춰요. 눌렀을 때 돌게 고쳐요.',easy:'터치 센서는 누르면 0이에요.',dev:{IN1:'touch',L:'motor'},
+ c:[st,loop(iff(D('IN1'),'=',X('n','1',['0','1'],'0',{1:'1은 “안 눌렀다”예요. 그래서 거꾸로 움직여요!'}),[motor(X('a','50',['0','50'],'50',{0:'0은 멈춤이에요. 이 칸은 처음에 맞았어요!'}))],[motor(0)]))],
+ goals:[['누르지 않으면 멈춰 있기',e=>!e.press&&e.L==0],['꾹 눌러서 솜사탕 크게 만들기',(e,m)=>m.g>=1&&e.press]],learn:'이상하게 움직이면 값을 하나씩 확인해요. 이것을 디버깅이라고 해요.',play:[[OFF,1],[ON,3]],
+ tick:(e,m,d)=>{m.g=Math.min(1,(m.g||0)+(e.L&&e.press?d*.55:0))},
+ draw:(e,m)=>{const r=12+(m.g||0)*44;return BG('#ffe6f3','#f0b7d3')+`<ellipse cx="200" cy="190" rx="105" ry="22" fill="#b9c1cf"/><rect x="196" y="95" width="8" height="90" fill="#c69a63"/><g transform="rotate(${m.rot} 200 95)"><circle cx="200" cy="95" r="${r}" fill="#ff9fd0"/><circle cx="${200+r*.45}" cy="${95-r*.3}" r="${r*.5}" fill="#ffc3e2"/><circle cx="${200-r*.45}" cy="${95+r*.3}" r="${r*.45}" fill="#ff86c2"/></g>`+G(330,160,58,'👧')+(m.g>=1?BUB(320,100,'우아, 크다!'):e.L&&!e.press?BUB(310,100,'안 눌렀는데 돌아!'):'')}},
+{id:'touch5',ic:'🔨',t:'뿅망치 두더지 게임',story:'버튼을 누르면 뿅망치가 내려가요. 두더지가 나올 때 눌러서 3마리를 맞혀요!',easy:'누르면 90도로 내려치고, 떼면 0도로 올려요.',dev:{IN1:'touch',OUT4:'servo'},
+ c:[st,loop(iff(D('IN1'),'=',W('n',['0','1'],'0',{1:'안 눌렀는데 망치가 내려가 있어요. 누르면 0이에요!'}),[servo('OUT4',W('a',['0','90'],'90',{0:'0도는 망치를 든 자리예요. 내려치지 않아요!'}))],[servo('OUT4',W('b',['0','90'],'0',{90:'망치가 올라오지 않아서 다음 두더지를 못 맞혀요.'}))]))],
+ goals:[['손을 떼면 망치 들고 있기',e=>!e.press&&e.ang==0],['두더지 3마리 맞히기 (눌렀다 떼요)',(e,m)=>m.hit>=3]],learn:'센서와 서보모터로 게임기를 만들었어요!',play:[[OFF,.5],...[1,2,3,4].flatMap(()=>[[ON,.4],[OFF,2]])],
+ tick:(e,m)=>{const c=Math.floor(m.t/2.4),up=m.t%2.4<1.8;if(e.ang==90&&m.pa!=90&&up&&m.last!=c){m.last=c;m.hit=(m.hit||0)+1}m.pa=e.ang},
+ draw:(e,m)=>{const c=Math.floor(m.t/2.4),k=[1,0,2][c%3],x=90+k*110,up=m.t%2.4<1.8,h=m.last==c;return BG('#cfeeff','#8fca7f',120)+[0,1,2].map(i=>`<ellipse cx="${90+i*110}" cy="192" rx="42" ry="15" fill="#6b4a2c"/>`).join('')+(up||h?G(x,164,54,h?'😵':'🐹'):'')+(h?G(x+34,135,30,'💥'):'')+G(x+(e.ang==90?18:46),e.ang==90?118:88,56,'🔨',0,1,e.ang==90?-60:0)+`<text x="200" y="32" font-size="24" text-anchor="middle" fill="#16181c" font-family="Jua,sans-serif">맞힌 두더지 ${m.hit||0}마리</text>`}}],
+servo:[
+{id:'servo1',ic:'🏰',t:'성문을 열어라',story:'기사님이 집에 돌아왔어요. 서보모터로 성문을 열어 줘요!',easy:'문은 지금 0도, 닫힌 자리에 있어요.',dev:{OUT4:'servo'},
+ c:[st,servo('OUT4',W('a',['0','90'],'90',{0:'0도는 닫힌 자리예요. 기사님이 문에 쿵!'}))],
+ goals:[['문을 열고 들어가기',(e,m)=>e.ang==90&&m.x>=1]],learn:'서보모터는 정한 각도에서 딱 멈춰요.',play:[[{},3]],
+ tick:(e,m,d)=>{m.x=Math.min(1,(m.x||0)+d*.6);m.k=(m.k||0)+(e.ang/90-(m.k||0))*Math.min(1,d*8)},
+ draw:(e,m)=>{const o=e.ang==90,x=50+(m.x||0)*(o?230:115);return BG('#d6efff',G1)+`<path d="M230 190V60h20v15h20V60h20v15h20V60h20v15h20V60h20v130Z" fill="#a9b1bf" stroke="#6d7686" stroke-width="3"/><path d="M262 190v-60a34 34 0 0 1 68 0v60Z" fill="#4b4238"/>`+(o?G(x,160,58,'🏇',1):'')+`<rect x="258" y="100" width="${76*(1-(m.k||0)*.85)}" height="90" fill="#9a6534" stroke="#5f3b19" stroke-width="3"/>`+(o?'':G(x,160,58,'🏇',1))+(o&&m.x>=1?BUB(150,60,'고마워요!'):!o&&m.x>=1?BUB(140,80,'쿵! 아야!'):'')}},
+{id:'servo2',ic:'🤖',t:'안녕! 로봇 친구',story:'로봇 친구가 팔을 흔들며 인사해요. 팔이 왼쪽, 오른쪽으로 왔다 갔다 해야 해요.',easy:'-60은 한쪽, 60은 반대쪽이에요.',dev:{OUT4:'servo'},
+ c:[st,loop(servo('OUT4',-60),wait(.6),servo('OUT4',W('a',['-60','60'],'60',{'-60':'같은 각도라서 팔이 꼼짝도 안 해요!'})),wait(.6))],
+ goals:[['팔을 3번 흔들기',(e,m)=>m.w>=3]],learn:'각도 두 개를 번갈아 쓰면 흔들려요.',play:[[{},5]],
+ tick:(e,m,d)=>{if(e.ang==60&&m.pa==-60)m.w=(m.w||0)+1;m.pa=e.ang;m.k=(m.k||0)+(e.ang-(m.k||0))*Math.min(1,d*9)},
+ draw:(e,m)=>BG('#dff5e6',G1)+G(180,135,110,'🤖')+`<g transform="rotate(${(m.k||0)*.6} 250 150)"><rect x="244" y="70" width="12" height="80" rx="6" fill="#8a94a6"/>${G(250,62,44,'🖐️')}</g>`+G(340,165,50,'🧒')+(m.w>=2?BUB(110,45,'안녕, 반가워!'):'')},
+{id:'servo3',ic:'🎣',t:'낚시왕 되기',story:'낚싯대를 내리고, 물고기가 물 때까지 2초 기다렸다가, 휙 올려요.',easy:'조각을 순서대로 눌러요.',dev:{OUT4:'servo'},
+ pieces:[['⬇️ 낚싯대 내리기 (90도)',[servo('OUT4',90),wait(.6)]],['⏰ 2초 기다리기',[wait(2)]],['⬆️ 낚싯대 올리기 (0도)',[servo('OUT4',0),wait(.6)]]],c:p=>[st,...p],
+ no:'물고기를 못 잡았어요! 낚싯대가 물속에 있을 때 기다려야 해요.',
+ goals:[['물고기 잡기',(e,m)=>m.f&&e.ang==0]],learn:'“멈추기”는 앞에서 시킨 그대로 기다리게 해요.',play:[[{},5]],
+ tick:(e,m,d)=>{if(e.ang==90)m.w=(m.w||0)+d;else{if(m.w>1.7)m.f=1;m.w=0}m.k=(m.k||0)+(e.ang/90-(m.k||0))*Math.min(1,d*8)},
+ draw:(e,m)=>{const k=m.k||0,x=235+k*25,y=45+k*50,z=m.f?y+45:y+30+k*50;return BG('#d4f1ff','#58b4e6',150)+`<rect y="138" width="150" height="16" fill="#a8733f"/>`+G(100,108,62,'🧑')+`<path d="M125 115L${x} ${y}V${z}" stroke="#6b4a2c" stroke-width="4" fill="none"/>`+(m.f?G(x,z+12,46,'🐟',0,1,90)+BUB(300,40,'잡았다!'):G(m.w>1.2?x+14:330-((m.t*20)%60),192,40,'🐟'))}},
+{id:'servo4',ic:'👾',t:'입 벌린 쓰레기통 괴물',fix:1,story:'쓰레기통 괴물이 입을 다물지 못해서 파리가 꼬여요! 쓰레기를 먹은 뒤에 입을 다물게 고쳐요.',easy:'90도는 열린 자리, 0도는 닫힌 자리예요.',dev:{OUT4:'servo'},
+ c:[st,servo('OUT4',X('a','90',['0','90'],'90',{0:'이 칸은 처음에 맞았어요. 먼저 입을 열어야 먹을 수 있어요!'})),wait(2),servo('OUT4',X('b','90',['0','90'],'0',{90:'마지막에도 90도예요. 그래서 입이 계속 열려 있어요!'}))],
+ goals:[['입을 열고 쓰레기 먹기',(e,m)=>e.ang==90&&m.y>=.5],['입을 꼭 다물기',e=>e.ang==0]],learn:'열었으면 닫는 코딩도 꼭 넣어요.',play:[[{},4]],
+ tick:(e,m,d)=>{m.y=Math.min(1,(m.y||0)+(e.ang==90?d*.7:0));m.k=(m.k||0)+(e.ang/90-(m.k||0))*Math.min(1,d*8)},
+ draw:(e,m)=>{const k=m.k||0,y=m.y||0;return BG('#efe6ff','#c5b3e6')+(y<1?G(200,30+y*110,38,'🍌'):'')+`<path d="M145 115H255L245 205H155Z" fill="#5bbf6a" stroke="#2c7a3a" stroke-width="4"/><circle cx="180" cy="150" r="13" fill="#fff"/><circle cx="222" cy="150" r="13" fill="#fff"/><circle cx="181" cy="152" r="6" fill="#16181c"/><circle cx="221" cy="152" r="6" fill="#16181c"/><path d="M182 178q18 14 36 0" stroke="#16181c" stroke-width="4" fill="none"/><g transform="rotate(${-k*95} 142 112)"><rect x="138" y="100" width="124" height="16" rx="8" fill="#3d9c4e" stroke="#2c7a3a" stroke-width="4"/></g>`+(y>=1&&e.ang==90&&!e.run?G(300,70,26,'🦟')+G(270,100,22,'🦟')+BUB(320,150,'입이 안 닫혀!'):y>=1&&!e.ang?BUB(310,90,'냠냠, 꿀꺽!'):'')}},
+{id:'servo5',ic:'⚽',t:'골키퍼 로봇',story:'공이 왼쪽 → 가운데 → 오른쪽 차례로 날아와요! 골키퍼를 움직여서 모두 막아요.',easy:'-90은 왼쪽, 0은 가운데, 90은 오른쪽이에요.',dev:{OUT4:'servo'},
+ c:[st,...[['a','-90','첫 번째 공은 왼쪽으로 와요. 왼쪽은 -90이에요.'],['b','0','두 번째 공은 가운데로 와요. 가운데는 0이에요.'],['c','90','세 번째 공은 오른쪽으로 와요. 오른쪽은 90이에요.']].flatMap(([f,a,h])=>[servo('OUT4',W(f,['-90','0','90'],a,Object.fromEntries(['-90','0','90'].filter(o=>o!=a).map(o=>[o,h])))),wait(2)])],
+ goals:[['공 3개 모두 막기',(e,m)=>m.s==3]],learn:'서보모터는 -90도에서 90도까지 움직여요.',play:[[{},8]],
+ tick:(e,m,d)=>{m.i=Math.floor(m.t/2);const p=m.t%2;if(m.i<3&&p>=1.3&&m.last!=m.i){m.last=m.i;const y=e.ang==[-90,0,90][m.i];m.s=(m.s||0)+y;m.r=y}m.k=(m.k||0)+(e.ang-(m.k||0))*Math.min(1,d*9)},
+ draw:(e,m)=>{const on=m.i!=null&&m.i<3,p=Math.min(1,(m.t%2)/1.3),tx=200+[-105,0,105][m.i||0],h=on&&m.last==m.i,x=200+(m.k||0)*1.17;return BG('#d3f0ff','#7cc56f',130)+`<rect x="50" y="30" width="300" height="110" fill="none" stroke="#fff" stroke-width="8"/>${[...Array(9)].map((_,i)=>`<path d="M${80+i*30} 34V138" stroke="#fff" opacity=".6"/>`).join('')}`+G(x,105,70,'🤖')+(on?G(200+(tx-200)*p,215-p*110,44-p*10,'⚽'):G(200,212,44,'⚽'))+(h?BUB(200,185,m.r?'막았다!':'앗, 골이에요!'):'')+`<text x="200" y="18" font-size="19" text-anchor="middle" dominant-baseline="central" fill="#16181c" font-family="Jua,sans-serif">막은 공 ${m.s||0}개</text>`}}]
+};
+function FAN(x,y,r){return `<rect x="${x-6}" y="${y}" width="12" height="85" fill="#5f6b7d"/><ellipse cx="${x}" cy="${y+86}" rx="38" ry="9" fill="#5f6b7d"/><circle cx="${x}" cy="${y}" r="58" fill="#ffffff88" stroke="#5f6b7d" stroke-width="4"/><g transform="rotate(${r} ${x} ${y})">${[0,120,240].map(a=>`<ellipse cx="${x}" cy="${y-28}" rx="14" ry="26" fill="#3aa0e8" transform="rotate(${a} ${x} ${y})"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="9" fill="#ffc21a"/>`}
+
+/* ---------- 미션 진행 ---------- */
+const newMem=()=>({t:0,n:0,q:0,rot:0,ord:'',says:[],h:0,g_:0});
+// 모든 장면에 공통인 기록: 깜빡인 횟수 n, 켜진 순서 ord, 들은 말 says, 조용한 시간 q
+function step(ms,e,m,d){m.t+=d;m.rot+=e.L*d*5;['OUT1','OUT2','OUT3'].forEach((p,i)=>{if(e[p]&&!m['p'+p]){m.ord+=i+1;if(!i)m.n++}m['p'+p]=e[p]});
+ if(e.say){m.q=0;if(m.ps!=e.say)m.says.push(e.say)}else m.q+=d;m.ps=e.say;
+ ms.tick&&ms.tick(e,m,d);
+ const g=ms.goals[m.g_];if(g){if(g[1](e,m)){m.h+=d;if(m.h>=.25){m.g_++;m.h=0}}else m.h=0}return m.g_>=ms.goals.length}
+const codeOf=(ms,ord)=>ms.pieces?ms.c(ord.flatMap(i=>ms.pieces[i][1])):ms.c;
+const MSALL=PARTS.flatMap(p=>MS[p.id].map((m,i)=>Object.assign(m,{p,i})));
+const stars=m=>S['ms_'+m.id]||0,starH=n=>`<span class="st" role="img" aria-label="별 ${n}개">${'★'.repeat(n)}<i>${'★'.repeat(3-n)}</i></span>`;
+function view(id,part){const ms=MSALL.find(m=>m.id==id);
+ if(!ms){const n=MSALL.filter(stars).length;
+  app.innerHTML=`<h1>코디니 센서 미션</h1><p style="font-size:20px;margin-top:8px">이야기 속 친구들을 도와주고 스티커를 모아요. 마음에 드는 것부터 골라도 돼요.</p><p class="val msn">모은 스티커 <b>${n}</b>개 / ${MSALL.length}개</p>
+  ${PARTS.map(p=>`<section class="msr" id="ms-${p.id}"><h2><img src="${PHOTO[p.pic]}" alt="">${p.name}</h2><div class="msg5">${MS[p.id].map((m,i)=>`<a href="#ms/${m.id}" class="${stars(m)?'y':''}"><span class="ic">${m.ic}</span><b>${i+1}. ${m.t}</b>${starH(stars(m))}</a>`).join('')}</div></section>`).join('')}`;const s=part&&$('#ms-'+part);s?s.scrollIntoView():scrollTo(0,0);return}
+ const nx=MSALL[MSALL.indexOf(ms)+1],sh=ms.pieces&&ms.pieces.map((_,i)=>i);
+ if(sh)do sh.sort(()=>Math.random()-.5);while(sh.every((x,i)=>x==i));
+ app.innerHTML=`<div class="mst"><span class="ic">${ms.ic}</span><div><span class="mut">${ms.p.name} 미션 ${ms.i+1}</span><h1>${ms.t}</h1></div></div><p style="font-size:20px;max-width:none">${ms.story}</p>
+ <div class="msl"><div class="sc"><svg viewBox="0 0 400 230" role="img" aria-label="${ms.t} 장면"></svg><div class="row"><button type="button" class="go run">▶ 실행하기</button><button type="button" class="stop">■ 멈추기</button></div></div>
+ <div class="cd"><ul class="goals">${ms.goals.map(g=>`<li>${g[0]}</li>`).join('')}</ul><p class="val"><b>${ms.fix?'이상한 칸을 찾아 고쳐요.':ms.pieces?'순서를 맞춰요.':'노란 빈칸을 골라요.'}</b> ${ms.easy}</p>${sh?`<div class="pcs">${sh.map(i=>`<button type="button" data-i="${i}"><i></i>${ms.pieces[i][0]}</button>`).join('')}</div>`:''}<div class="bx"></div></div>
+ <div class="kt"><div class="stage"></div><div class="msg" role="status"></div></div></div>
+ <details class="sec"><summary>진짜 키트로도 해 보기</summary>${wires(ms.dev)}<p style="margin-top:12px">위 표대로 선을 꽂고 코디니에서 같은 블록을 만들어요. ${ms.p.id=='ir'||Object.values(ms.dev).includes('cds')?'진짜 센서 값은 교실마다 달라요. 값을 먼저 재고 기준 숫자를 바꿔요.':Object.values(ms.dev).includes('servo')?'서보모터는 먼저 0도로 맞춘 다음 부품을 달아요.':'다 하면 전원을 꺼요.'}</p></details>
+ <div class="pn"><a class="btn" href="#${ms.p.id}">← 미션 목록</a>${nx?`<a class="btn" href="#ms/${nx.id}">다음 미션 →</a>`:''}</div>`;
+ const bx=$('.bx',app),msg=$('.msg',app),svg=$('.sc svg',app),li=$$('.cd .goals li',app),sg=new Stage($('.stage',app),ms.dev);cur=sg;
+ let ord=[],code,v={},m=newMem(),play=false,right=false,tries=0,won=false,tm;
+ const build=()=>{code=codeOf(ms,ord);bx.innerHTML=blocks(code)};build();
+ fields(code).forEach(f=>{const s=$(`[data-f="${f.f}"]`,bx);v[f.f]=f.v;if(ms.fix){s.options[0].remove();s.value=f.v}s.onchange=()=>{v[f.f]=s.value;s.classList.remove('bad','good')}});
+ $$('.pcs button',app).forEach(b=>b.onclick=()=>{halt();const i=+b.dataset.i;ord=ord.includes(i)?ord.filter(x=>x!=i):[...ord,i];$$('.pcs button',app).forEach(x=>{const k=ord.indexOf(+x.dataset.i);x.classList.toggle('on',k>=0);x.setAttribute('aria-pressed',k>=0);$('i',x).textContent=k>=0?k+1:''});build()});
+ function halt(){clearTimeout(tm);play=false;sg.stop();$$('.on',bx).forEach(x=>x.classList.remove('on'))}
+ const paint=()=>{svg.innerHTML=ms.draw(sg.e,m)};paint();
+ let last=performance.now();const iv=setInterval(()=>{if(!svg.isConnected){clearInterval(iv);clearTimeout(tm);return}const now=performance.now(),d=Math.min(.5,(now-last)/1000);last=now;
+  if(play){const ok=step(ms,sg.e,m,d);if(right)li.forEach((x,i)=>x.classList.toggle('y',i<m.g_));if(ok&&right&&!won)win()}paint()},40);
+ const show=()=>msg.scrollIntoView({block:'nearest',behavior:'smooth'});
+ function win(){won=true;const n=Math.max(1,4-tries),o=stars(ms);S['ms_'+ms.id]=Math.max(o,n);save();
+  msg.innerHTML=`<div class="done win"><span class="ic">${ms.ic}</span><div>미션 성공! 스티커를 받았어요. ${starH(n)}<p><b>알게 된 것:</b> ${ms.learn}</p>${nx?`<a class="btn go" href="#ms/${nx.id}">다음: ${nx.t} →</a>`:'<a class="btn go" href="#ms">스티커 보러 가기 →</a>'}</div></div>`;show();
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const c=document.createElement('div');c.className='conf';c.setAttribute('aria-hidden','true');c.innerHTML=[...Array(18)].map((_,i)=>`<i style="left:${4+i*5.4}%;animation-delay:${(i*7%10)/20}s">${['⭐',ms.ic,'🎉'][i%3]}</i>`).join('');app.append(c);setTimeout(()=>c.remove(),2600)}}
+ $('.run',app).onclick=()=>{halt();won=false;msg.innerHTML='';li.forEach(x=>x.classList.remove('y'));let why='';
+  if(ms.pieces){if(ord.length<ms.pieces.length){msg.innerHTML=`<p>조각이 ${ms.pieces.length-ord.length}개 남았어요. 순서대로 모두 눌러요.</p>`;return}right=ord.every((x,i)=>x==i);if(!right)why=ms.no}
+  else{const FS=fields(code),e=FS.filter(f=>v[f.f]==='').length;if(e){msg.innerHTML=`<p>노란 빈칸이 ${e}개 남았어요. ?를 눌러서 골라요.</p>`;return}
+   const bad=FS.filter(f=>v[f.f]!=f.ans);right=!bad.length;if(bad[0])why=bad[0].no[v[bad[0].f]];FS.forEach(f=>$(`[data-f="${f.f}"]`,bx).classList.toggle('good',right))}
+  tries++;m=newMem();play=true;last=performance.now();
+  // 틀렸을 때는 장면을 먼저 보여 주고 나서 까닭을 알려 준다
+  if(right){if(Object.keys(ms.dev).some(k=>/^IN/.test(k)))msg.innerHTML='<p><b>좋아요!</b> 이제 센서를 직접 움직여서 확인해요.</p>';show()}
+  else{const T=tries;msg.innerHTML='<p>어떻게 되는지 잘 보세요…</p>';tm=setTimeout(()=>{const b=ms.pieces?null:fields(code).find(f=>v[f.f]!=f.ans);if(b&&T>1)$(`[data-f="${b.f}"]`,bx).classList.add('bad');msg.innerHTML=`<p class="oops"><b>앗!</b> ${why} 바꿔서 다시 해 봐요.</p>`;show()},1800)}
+  sg.run(code,k=>v[k],bx)};
+ $('.stop',app).onclick=halt};
+
+/* 점검: 정답이면 목표를 모두 이루고, 한 칸이라도 틀리거나 순서가 다르면 이루지 못해야 한다 */
+async function checkMissions(){const bad=[],T=.05;
+ const sim=async(ms,ord,vals)=>{const e=newEnv(ms.dev),m=newMem();e.run=true;let t=0,ok=false;const total=ms.play.reduce((a,x)=>a+x[1],0);
+  const env=()=>{let a=0;for(const[x,s]of ms.play){if(t<a+s-1e-9){Object.assign(e,x);return}a+=s}};
+  const tick=()=>{env();ok=step(ms,e,m,T)||ok;const s=ms.draw(e,m);if(/NaN|undefined|null/.test(s))bad.push(ms.id+' 그림');t+=T};
+  env();try{await runCode(codeOf(ms,ord),e,k=>vals[k],async s=>{for(let k=Math.round(s/T);k>0;k--){if(t>=total)throw new Stop;tick()}})}catch(x){if(!(x instanceof Stop))throw x}
+  e.run=false;while(t<total)tick();return ok};
+ const perm=a=>a.length<2?[a]:a.flatMap((x,i)=>perm(a.filter((_,j)=>j!=i)).map(r=>[x,...r]));
+ for(const ms of MSALL){const I=ms.pieces?ms.pieces.map((_,i)=>i):[],FS=fields(codeOf(ms,I)),A=Object.fromEntries(FS.map(f=>[f.f,f.ans]));
+  if(ms.pieces){if(!ms.no)bad.push(ms.id+' 설명');for(const o of perm(I))if(await sim(ms,o,A)!=o.every((x,i)=>x==i))bad.push(ms.id+' 순서 '+o)}
+  else{if(!await sim(ms,I,A))bad.push(ms.id+' 정답인데 실패');if(ms.fix&&FS.every(f=>f.v==f.ans))bad.push(ms.id+' 고칠 것이 없음');
+   for(const f of FS){if(!f.o.includes(f.ans))bad.push(ms.id+' 보기');for(const o of f.o)if(o!=f.ans){if(!f.no[o])bad.push(ms.id+' 설명 '+o);if(await sim(ms,I,{...A,[f.f]:o}))bad.push(`${ms.id} 틀린 답 ${f.f}=${o} 이 통과`)}}}}
+ return bad}
+
+</script>
+<script>
+/* 메뉴·주소 처리와 점검 (가장 나중에 실행). 주소: #ms/led1 = 미션, #led = 목록에서 그 부품 자리 */
+$('#pick').innerHTML=PARTS.map(p=>`<a href="#${p.id}" data-p="${p.id}"><img src="${PHOTO[p.pic]}" alt="">${p.name}</a>`).join('');
+function route(){if(cur){cur.stop();cur=null}const[a,b]=location.hash.slice(1).split('/'),ms=a=='ms'&&MSALL.find(m=>m.id==b),p=ms?ms.p:PARTS.find(x=>x.id==a);
+ view(ms&&ms.id,p&&p.id);$$('#pick a').forEach(x=>p&&x.dataset.p==p.id?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));
+ document.title=(ms?ms.t+' · ':'')+'코디니 센서 미션';app.focus({preventScroll:true});if(ms)scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('#pick').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash==location.hash){e.preventDefault();route()}};
+$('#snd').onclick=e=>{SOUND=!SOUND;e.target.setAttribute('aria-pressed',SOUND);e.target.textContent=SOUND?'말소리 끄기':'말소리 켜기';if(SOUND)voice('안녕하세요!')};
+route();
+/* 점검용: 콘솔에서 await checkAll() → 문제가 빈 배열이면 정상 */
+async function checkAll(){const bad=await checkMissions();if(MSALL.length!=30)bad.push('미션 수');for(const p of PARTS)if(!PHOTO[p.pic])bad.push('사진 '+p.id);return{문제:bad}}
+
+</script>
+
+</body>
+</html>

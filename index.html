@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codiny 수업 사이트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#26304a;--sub:#4d5672}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff3c4;color:var(--ink);font:17px/1.6 "Gowun Dodum","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+h1,h2,h3{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400;margin:0}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.1}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.nfb{font:400 18px/1.2 Jua,"Malgun Gothic",sans-serif;min-height:48px;padding:0 18px;border-radius:14px;border:0;background:#fff;color:var(--ink);cursor:pointer}
+.nfb:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.lead{margin:8px 0 18px;color:var(--sub)}
+.jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.jump a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;padding:10px;text-align:center;background:var(--c);color:var(--ink);text-decoration:none;border-radius:18px;font:400 22px/1.2 Jua,"Malgun Gothic",sans-serif}
+.jump a span{font-size:30px}
+.jump a:hover{box-shadow:inset 0 0 0 3px var(--ink)}
+.group{background:#fff;border-radius:22px;overflow:hidden;scroll-margin-top:16px;margin-bottom:20px}
+.ghead{background:var(--c);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:14px 20px}
+.ghead .em{font-size:30px;line-height:1.2}
+.ghead h2{font-size:26px;line-height:1.2}
+.ghead p{margin:0}
+.items{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:14px;margin:0;list-style:none}
+.items li{display:grid;grid-column:span 2}
+@media (min-width:761px){.items li:nth-last-child(2):nth-child(3n+1),.items li:last-child:nth-child(3n+2){grid-column:span 3}}
+.items a{background:var(--b);color:var(--ink);text-decoration:none;border-radius:16px;padding:16px}
+.items a:hover{background:var(--h)}
+.items h3{font-size:20px;line-height:1.25;margin-bottom:5px}
+.items p{margin:0;color:var(--sub);font-size:16px;line-height:1.5}
+a:focus-visible,.nfb:focus-visible{outline:3px solid #2f55d4;outline-offset:2px}
+.items a:focus-visible{outline-offset:-3px}
+footer{color:var(--sub);font-size:15px}
+@media (max-width:760px){
+.jump{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jump a{font-size:19px;min-height:64px}
+.items{grid-template-columns:minmax(0,1fr)}
+.items li{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Codiny 수업 사이트</h1><button type="button" class="nfb" data-next-friend>🙋 다음 친구 시작하기</button></div>
+  <p class="lead">오늘 배울 교구를 골라요.</p>
+  <nav class="jump" aria-label="교구 바로가기">
+    <a href="#drone" style="--c:#d9ccff"><span aria-hidden="true">🚁</span>드론</a>
+    <a href="#iot" style="--c:#cdeb8b"><span aria-hidden="true">🔌</span>IoT 키트</a>
+    <a href="#altino" style="--c:#a9dcff"><span aria-hidden="true">🚗</span>자율주행(알티노)</a>
+    <a href="#cube" style="--c:#ffc4dc"><span aria-hidden="true">🧩</span>큐브</a>
+  </nav>
+  <section class="group" id="drone" style="--c:#d9ccff;--b:#f5f1ff;--h:#e6dcff" aria-labelledby="drone-t">
+    <div class="ghead"><span class="em" aria-hidden="true">🚁</span><h2 id="drone-t">드론</h2><p>조종하고 코딩하기</p></div>
+    <ul class="items">
+      <li><a href="drone-practice/"><h3>드론 조종기 연습장</h3><p>키보드로 조종기 스틱을 움직여 연습해요.</p></a></li>
+      <li><a href="drone-coding/"><h3>드론 블록 코딩 시뮬레이터</h3><p>블록을 쌓아 3D 드론 미션에 도전해요.</p></a></li>
+      <li><a href="drone-mission/"><h3>드론 출동 미션</h3><p>잘 보고 생각해서 푸는 드론 미션 문제 30개예요.</p></a></li>
+      <li><a href="drone-license/"><h3>드론 조종 면허 시험장</h3><p>점검, 필기, 실기를 통과하면 내 면허증이 나와요.</p></a></li>
+      <li><a href="drone-bug/"><h3>드론 버그 탐정</h3><p>엉뚱하게 나는 드론의 코드에서 틀린 블록을 찾아요.</p></a></li>
+    </ul>
+  </section>
+  <section class="group" id="iot" style="--c:#cdeb8b;--b:#f4fbe4;--h:#e2f4bd" aria-labelledby="iot-t">
+    <div class="ghead"><span class="em" aria-hidden="true">🔌</span><h2 id="iot-t">IoT 키트</h2><p>코디니 키트로 만들고 코딩하기</p></div>
+    <ul class="items">
+      <li><a href="codiny-blueprint/"><h3>코디니 설계도 만들기</h3><p>질문에 답하면 신호등·반려로봇 조립도가 나와요.</p></a></li>
+      <li><a href="codiny-sensor/"><h3>코디니 센서 탐험대</h3><p>LED·모터·센서 여섯 가지를 배우고 만들어요.</p></a></li>
+      <li><a href="codiny-mission/"><h3>코디니 센서 미션</h3><p>이야기 속 친구들을 도와주는 쉬운 코딩 미션 30개예요.</p></a></li>
+      <li><a href="invention-studio/"><h3>나만의 발명품 기획실</h3><p>불편한 일을 해결할 발명품을 3D 키트로 조립하고 기획서로 저장해요.</p></a></li>
+      <li><a href="codiny-pair/"><h3>코디니 설명 놀이</h3><p>둘이 짝이 되어, 말로만 설명하고 키트로 똑같이 만들어요.</p></a></li>
+    </ul>
+  </section>
+  <section class="group" id="altino" style="--c:#a9dcff;--b:#ecf7ff;--h:#cfebff" aria-labelledby="altino-t">
+    <div class="ghead"><span class="em" aria-hidden="true">🚗</span><h2 id="altino-t">자율주행(알티노)</h2><p>스스로 달리는 자동차 코딩하기</p></div>
+    <ul class="items">
+      <li><a href="altino-guide/"><h3>알티노 사용 설명서</h3><p>실제 사진을 눌러 보며 부품과 기능, 사용 방법을 배워요.</p></a></li>
+      <li><a href="altino-drive/"><h3>알티노 운전 학교</h3><p>센서를 배우고 코디니 블록으로 자동차를 움직여요.</p></a></li>
+      <li><a href="altino-mission/"><h3>알티노 미션 챌린지</h3><p>3D 자동차를 조종하고 코딩해 미션에 도전해요.</p></a></li>
+      <li><a href="altino-track/"><h3>알티노 트랙 만들기</h3><p>길을 그려 달려 보고, 바닥에 붙일 테이프 길이를 알아봐요.</p></a></li>
+      <li><a href="altino-bug/"><h3>알티노 버그 탐정</h3><p>길을 벗어난 자동차의 코드에서 틀린 블록을 찾아요.</p></a></li>
+    </ul>
+  </section>
+  <section class="group" id="cube" style="--c:#ffc4dc;--b:#fff0f6;--h:#ffdbe9" aria-labelledby="cube-t">
+    <div class="ghead"><span class="em" aria-hidden="true">🧩</span><h2 id="cube-t">큐브</h2><p>큐브를 배우고 기록에 도전하기</p></div>
+    <ul class="items">
+      <li><a href="cube-333/"><h3>333 큐브 8단계 연습장</h3><p>8가지 공식을 다섯 번씩 연습하고 시간을 적어요.</p></a></li>
+      <li><a href="cube-mission-easy/"><h3>큐브 구조대 v1</h3><p>쉽고 재미있는 큐브 미션 30개를 풀고 별을 모아요.</p></a></li>
+      <li><a href="cube-mission-hard/"><h3>큐브 챌린지 v2</h3><p>최소 횟수, 공간 추리, 공식 복구 문제 30개에 도전해요.</p></a></li>
+      <li><a href="ai-cube/"><h3>AI코딩큐브 미션</h3><p>불빛 큐브를 배우고 도전 미션 시간을 재요.</p></a></li>
+      <li><a href="cube-daily/"><h3>큐브 오늘의 섞기</h3><p>모두 똑같이 섞고 겨루며, 내 기록을 그래프로 봐요.</p></a></li>
+      <li><a href="cube-pair/"><h3>큐브 설명 놀이</h3><p>둘이 짝이 되어, 말로만 설명하고 똑같은 큐브를 만들어요.</p></a></li>
+    </ul>
+  </section>
+  <footer>만든 사람: 유지영 선생님</footer>
+</div>
+<script src="next-friend.js"></script>
+</body>
+</html>
